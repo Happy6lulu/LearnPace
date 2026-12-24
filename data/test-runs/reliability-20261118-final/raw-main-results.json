@@ -1,0 +1,697 @@
+{
+  "environment": {
+    "commit": "80eeaa4707db8a3c911d4cd75542725dcccc36e0",
+    "started_utc": "2026-11-18T09:49:27.048013+00:00",
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "win32",
+    "mysql_version": "8.0.46",
+    "finished_utc": "2026-11-18T09:52:46.023479+00:00",
+    "exit_code": 1
+  },
+  "tests": [
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-0]",
+      "outcome": "passed",
+      "duration_seconds": 3.9810473000397906,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-1]",
+      "outcome": "passed",
+      "duration_seconds": 2.0271497000358067,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-2]",
+      "outcome": "passed",
+      "duration_seconds": 2.1352101999800652,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-3]",
+      "outcome": "passed",
+      "duration_seconds": 1.869397000002209,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-4]",
+      "outcome": "passed",
+      "duration_seconds": 1.828837500012014,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-5]",
+      "outcome": "passed",
+      "duration_seconds": 1.7868023999617435,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-6]",
+      "outcome": "passed",
+      "duration_seconds": 1.917562499991618,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-7]",
+      "outcome": "passed",
+      "duration_seconds": 1.8272569000255316,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-8]",
+      "outcome": "passed",
+      "duration_seconds": 1.792305100010708,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-9]",
+      "outcome": "passed",
+      "duration_seconds": 1.7321885999990627,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-10]",
+      "outcome": "passed",
+      "duration_seconds": 1.802112900011707,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-11]",
+      "outcome": "passed",
+      "duration_seconds": 1.8400393999763764,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-12]",
+      "outcome": "passed",
+      "duration_seconds": 1.9617050000233576,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-13]",
+      "outcome": "passed",
+      "duration_seconds": 1.9126668000244536,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-14]",
+      "outcome": "passed",
+      "duration_seconds": 1.8452833999763243,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-15]",
+      "outcome": "passed",
+      "duration_seconds": 2.088043200026732,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-16]",
+      "outcome": "passed",
+      "duration_seconds": 1.9658830999978818,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-17]",
+      "outcome": "passed",
+      "duration_seconds": 1.8284462000010535,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-18]",
+      "outcome": "passed",
+      "duration_seconds": 1.8651806999696419,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-19]",
+      "outcome": "passed",
+      "duration_seconds": 1.902236099995207,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-0]",
+      "outcome": "passed",
+      "duration_seconds": 1.9325589000363834,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-1]",
+      "outcome": "passed",
+      "duration_seconds": 1.8611152999801561,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-2]",
+      "outcome": "passed",
+      "duration_seconds": 1.8721426000120118,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-3]",
+      "outcome": "passed",
+      "duration_seconds": 1.8221474000019953,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-4]",
+      "outcome": "passed",
+      "duration_seconds": 1.8572552999830805,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-5]",
+      "outcome": "passed",
+      "duration_seconds": 1.7944787999731489,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-6]",
+      "outcome": "passed",
+      "duration_seconds": 1.8009505000081845,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-7]",
+      "outcome": "passed",
+      "duration_seconds": 2.02709380001761,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-8]",
+      "outcome": "passed",
+      "duration_seconds": 2.4630134000326507,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-9]",
+      "outcome": "passed",
+      "duration_seconds": 1.896455300040543,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-10]",
+      "outcome": "passed",
+      "duration_seconds": 1.9905138000031002,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-11]",
+      "outcome": "passed",
+      "duration_seconds": 1.8271355999750085,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-12]",
+      "outcome": "passed",
+      "duration_seconds": 1.9645931999548338,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-13]",
+      "outcome": "passed",
+      "duration_seconds": 1.9316005000146106,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-14]",
+      "outcome": "passed",
+      "duration_seconds": 2.0041989000164904,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-15]",
+      "outcome": "passed",
+      "duration_seconds": 1.8648455000366084,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-16]",
+      "outcome": "passed",
+      "duration_seconds": 1.9934753000270575,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-17]",
+      "outcome": "passed",
+      "duration_seconds": 1.8944080999935977,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-18]",
+      "outcome": "passed",
+      "duration_seconds": 1.9175335000036284,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-19]",
+      "outcome": "passed",
+      "duration_seconds": 1.7943322000210173,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-0]",
+      "outcome": "passed",
+      "duration_seconds": 1.5710084000020288,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-1]",
+      "outcome": "passed",
+      "duration_seconds": 1.498468200035859,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-2]",
+      "outcome": "passed",
+      "duration_seconds": 1.5093663999577984,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-3]",
+      "outcome": "passed",
+      "duration_seconds": 1.5227311000344343,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-4]",
+      "outcome": "passed",
+      "duration_seconds": 1.557089400012046,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-5]",
+      "outcome": "passed",
+      "duration_seconds": 1.5093465000391006,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-6]",
+      "outcome": "passed",
+      "duration_seconds": 1.5575401000096463,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-7]",
+      "outcome": "passed",
+      "duration_seconds": 1.7514535000082105,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-8]",
+      "outcome": "passed",
+      "duration_seconds": 1.890399800031446,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-9]",
+      "outcome": "passed",
+      "duration_seconds": 1.5920745999901555,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-10]",
+      "outcome": "passed",
+      "duration_seconds": 1.4660546999657527,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-11]",
+      "outcome": "passed",
+      "duration_seconds": 1.529263100004755,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-12]",
+      "outcome": "passed",
+      "duration_seconds": 1.4817448999965563,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-13]",
+      "outcome": "passed",
+      "duration_seconds": 1.678344699961599,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-14]",
+      "outcome": "passed",
+      "duration_seconds": 1.495429200003855,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-15]",
+      "outcome": "passed",
+      "duration_seconds": 1.6368557999958284,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-16]",
+      "outcome": "passed",
+      "duration_seconds": 1.5348530000192113,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-17]",
+      "outcome": "passed",
+      "duration_seconds": 1.5842089999932796,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-18]",
+      "outcome": "passed",
+      "duration_seconds": 1.4867021000245586,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-19]",
+      "outcome": "passed",
+      "duration_seconds": 1.6644168000202626,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-0]",
+      "outcome": "passed",
+      "duration_seconds": 1.4876418000203557,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-1]",
+      "outcome": "passed",
+      "duration_seconds": 1.5718918000347912,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-2]",
+      "outcome": "passed",
+      "duration_seconds": 1.7711988000082783,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-3]",
+      "outcome": "passed",
+      "duration_seconds": 1.550739699974656,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-4]",
+      "outcome": "passed",
+      "duration_seconds": 1.6925839000032283,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-5]",
+      "outcome": "passed",
+      "duration_seconds": 1.6566867000074126,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-6]",
+      "outcome": "passed",
+      "duration_seconds": 1.4688745000166818,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-7]",
+      "outcome": "passed",
+      "duration_seconds": 1.5411690000328235,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-8]",
+      "outcome": "passed",
+      "duration_seconds": 1.5502802999690175,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-9]",
+      "outcome": "passed",
+      "duration_seconds": 1.4960047000204213,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-10]",
+      "outcome": "passed",
+      "duration_seconds": 1.5442957999766804,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-11]",
+      "outcome": "passed",
+      "duration_seconds": 1.6145871999906376,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-12]",
+      "outcome": "passed",
+      "duration_seconds": 1.5178288000170141,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-13]",
+      "outcome": "passed",
+      "duration_seconds": 1.4991731999907643,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-14]",
+      "outcome": "passed",
+      "duration_seconds": 1.5170400000060908,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-15]",
+      "outcome": "passed",
+      "duration_seconds": 1.5317213999805972,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-16]",
+      "outcome": "passed",
+      "duration_seconds": 1.6134230000316165,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-17]",
+      "outcome": "passed",
+      "duration_seconds": 1.6858766000368632,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-18]",
+      "outcome": "passed",
+      "duration_seconds": 1.5769653000170365,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-19]",
+      "outcome": "passed",
+      "duration_seconds": 1.4481046999571845,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-0]",
+      "outcome": "passed",
+      "duration_seconds": 1.0595617999788374,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-1]",
+      "outcome": "passed",
+      "duration_seconds": 1.112862000009045,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-2]",
+      "outcome": "passed",
+      "duration_seconds": 1.0803385999752209,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-3]",
+      "outcome": "passed",
+      "duration_seconds": 1.0721034999587573,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-4]",
+      "outcome": "passed",
+      "duration_seconds": 1.095999400014989,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-5]",
+      "outcome": "passed",
+      "duration_seconds": 1.058725200011395,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-6]",
+      "outcome": "passed",
+      "duration_seconds": 1.261074100038968,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-7]",
+      "outcome": "passed",
+      "duration_seconds": 1.045224600005895,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-8]",
+      "outcome": "passed",
+      "duration_seconds": 1.1014908999786712,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-9]",
+      "outcome": "passed",
+      "duration_seconds": 1.0712274999823421,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-10]",
+      "outcome": "passed",
+      "duration_seconds": 1.168178599968087,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-11]",
+      "outcome": "passed",
+      "duration_seconds": 1.0654726999928243,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-12]",
+      "outcome": "passed",
+      "duration_seconds": 1.1020656999899074,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-13]",
+      "outcome": "passed",
+      "duration_seconds": 1.0693428000085987,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-14]",
+      "outcome": "passed",
+      "duration_seconds": 1.0678426999947987,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-15]",
+      "outcome": "passed",
+      "duration_seconds": 1.0832019000081345,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-16]",
+      "outcome": "passed",
+      "duration_seconds": 1.034891399962362,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-17]",
+      "outcome": "passed",
+      "duration_seconds": 1.0413624999928288,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-18]",
+      "outcome": "passed",
+      "duration_seconds": 1.0877544999821112,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-19]",
+      "outcome": "passed",
+      "duration_seconds": 1.1138714000117034,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_full_supervisor_forecast_plan_teach_and_history_are_linked",
+      "outcome": "failed",
+      "duration_seconds": 0.6862466000020504,
+      "reason": "backend\\test_agent_trace.py:98: in test_full_supervisor_forecast_plan_teach_and_history_are_linked\n    assert_tree(data)\nE   AssertionError: assert 7 == 5\nE    +  where 7 = len([{'name': 'model.http', 'error': None, 'spanId': '6a20edf2d506442fbd441a9c82aea15c', 'status': 'succeeded', ...}, {'na..., {'name': 'model.http', 'error': None, 'spanId': '6be255079a32488f8f65f4a7083a2eef', 'status': 'succeeded', ...}, ...])"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_provider_failure_has_status_reason_and_unknown_usage_without_body",
+      "outcome": "passed",
+      "duration_seconds": 0.685089299979154,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_stream_final_usage_frame_keeps_producer_context_and_done_trace",
+      "outcome": "failed",
+      "duration_seconds": 0.48844719998305663,
+      "reason": "backend\\test_agent_trace.py:152: in test_stream_final_usage_frame_keeps_producer_context_and_done_trace\n    with TestClient(app_for(service,monkeypatch,handler)) as client:\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert (None == 25)"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_stream_error_is_failed_even_when_http_status_is_200",
+      "outcome": "passed",
+      "duration_seconds": 0.5019778999849223,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+      "outcome": "failed",
+      "duration_seconds": 0.8881108000059612,
+      "reason": "backend\\test_agent_trace.py:186: in test_concurrent_http_requests_never_mix_trace_role_or_usage\n    with ThreadPoolExecutor(max_workers=2) as pool:\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: assert (3 == 1)\nE    +  where 3 = len([{'name': 'model.http', 'error': None, 'spanId': '88d9b2c3d67743f785403d28bbe8ec0e', 'status': 'succeeded', ...}, {'na... ...}, {'name': 'model.http', 'error': None, 'spanId': '2ee5b8f89d064047b9db9cc610c00add', 'status': 'succeeded', ...}])"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+      "outcome": "passed",
+      "duration_seconds": 0.9363269999739714,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_missing_usage_and_format_retry_are_not_estimated_or_double_counted",
+      "outcome": "failed",
+      "duration_seconds": 0.48576429998502135,
+      "reason": "backend\\test_agent_trace.py:216: in test_missing_usage_and_format_retry_are_not_estimated_or_double_counted\n    return httpx.Response(200,json={'choices':[{'finish_reason':'stop','message':{'content':'not-json'}}],\n    ^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: assert 3 == 2\nE    +  where 3 = len([{'name': 'model.http', 'error': None, 'spanId': '5e05746cc8f44c1f80f5a1b00b865ff1', 'status': 'succeeded', ...}, {'na... ...}, {'name': 'model.http', 'error': None, 'spanId': 'b5d2fff400254fc890c5ed210a1c89b2', 'status': 'succeeded', ...}])"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_context_propagates_through_tasks_threads_and_cancellation",
+      "outcome": "passed",
+      "duration_seconds": 0.0026014000177383423,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_old_event_sink_failure_and_span_limits_are_best_effort",
+      "outcome": "passed",
+      "duration_seconds": 0.0026356999878771603,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_usage_only_accepts_provider_nonnegative_integer_fields",
+      "outcome": "passed",
+      "duration_seconds": 0.00016599998343735933,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+      "outcome": "failed",
+      "duration_seconds": 0.507224100001622,
+      "reason": "backend\\test_agent_trace.py:277: in test_idempotent_replay_has_new_trace_and_links_original_execution\n    service,current=setup;calls=0\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   assert (200 == 200 and 3 == 1)\nE    +  where 200 = <Response [200 OK]>.status_code"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_network_timeout_records_cause_without_exception_string",
+      "outcome": "passed",
+      "duration_seconds": 0.5098086000070907,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_partial_stream_usage_is_preserved_when_stream_is_incomplete",
+      "outcome": "failed",
+      "duration_seconds": 0.5153982999618165,
+      "reason": "backend\\test_agent_trace.py:309: in test_partial_stream_usage_is_preserved_when_stream_is_incomplete\n    frames=wire(['{\"reply\":\"未完成\"}'],done=False)\nE   AssertionError: assert ('failed' == 'failed'\nE     \nE       failed and None == 11)"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_slow_export_timeout_never_logs_late_driver_exception",
+      "outcome": "passed",
+      "duration_seconds": 1.7036744999932125,
+      "reason": null
+    }
+  ]
+}

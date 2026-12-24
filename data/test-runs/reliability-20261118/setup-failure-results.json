@@ -1,0 +1,697 @@
+{
+  "environment": {
+    "commit": "80eeaa4707db8a3c911d4cd75542725dcccc36e0",
+    "started_utc": "2026-11-18T09:46:16.541382+00:00",
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "win32",
+    "mysql_version": "8.0.46",
+    "finished_utc": "2026-11-18T09:46:23.283103+00:00",
+    "exit_code": 1
+  },
+  "tests": [
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.0026137999957427382,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002753000007942319,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002573999809101224,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020670000230893493,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021789997117593884,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.000222400005441159,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.00023100001271814108,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.00023020000662654638,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002106999745592475,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002142000012099743,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021490000654011965,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020919996313750744,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021020002895966172,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002055000513792038,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021109997760504484,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021410000044852495,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002933000214397907,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020710000535473228,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020830001449212432,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002953999792225659,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020809995476156473,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002079999540001154,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020130001939833164,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002884000423364341,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021609995746985078,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002114999806508422,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002095999661833048,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021049997303634882,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020869995933026075,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020329997641965747,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020399998174980283,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020319997565820813,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020510004833340645,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002001000102609396,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.00019890000112354755,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.00023229996440932155,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021510000806301832,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002164000179618597,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002212999970652163,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021550001110881567,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002145000034943223,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002082999562844634,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.00023370003327727318,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022839999292045832,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002326999674551189,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020160002168267965,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021430000197142363,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002174999681301415,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021490000654011965,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020840001525357366,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020349997794255614,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020080001559108496,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020260002929717302,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020429998403415084,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020479998784139752,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002030999748967588,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020399998174980283,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022769998759031296,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022799998987466097,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002242999617010355,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021249998826533556,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.0003074000123888254,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022419996093958616,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020189996575936675,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020409998251125216,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002633999683894217,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020969996694475412,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.00019829999655485153,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022980000358074903,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020520004909485579,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021810003090649843,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.00026699999580159783,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.00030010001501068473,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.00027000001864507794,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022159999934956431,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002093000221066177,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020060001406818628,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002030999748967588,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.00019809999503195286,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002012000186368823,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020790001144632697,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020559999393299222,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020139996195212007,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002033999771811068,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020520004909485579,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002161000156775117,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.00019950000569224358,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.0001968000433407724,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020050001330673695,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.00019829999655485153,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020980002591386437,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020459998631849885,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.000202300027012825,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020190002396702766,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020299997413530946,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.0002194000408053398,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020750000840052962,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.00020459998631849885,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.00022170000011101365,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.00021359999664127827,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_full_supervisor_forecast_plan_teach_and_history_are_linked",
+      "outcome": "failed",
+      "duration_seconds": 0.0002232000115327537,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_provider_failure_has_status_reason_and_unknown_usage_without_body",
+      "outcome": "failed",
+      "duration_seconds": 0.00021329999435693026,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_stream_final_usage_frame_keeps_producer_context_and_done_trace",
+      "outcome": "failed",
+      "duration_seconds": 0.00020269997185096145,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_stream_error_is_failed_even_when_http_status_is_200",
+      "outcome": "failed",
+      "duration_seconds": 0.0002855999628081918,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+      "outcome": "failed",
+      "duration_seconds": 0.00020269997185096145,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+      "outcome": "failed",
+      "duration_seconds": 0.00021000002743676305,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_missing_usage_and_format_retry_are_not_estimated_or_double_counted",
+      "outcome": "failed",
+      "duration_seconds": 0.00020439998479560018,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_context_propagates_through_tasks_threads_and_cancellation",
+      "outcome": "failed",
+      "duration_seconds": 0.00020410004071891308,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_old_event_sink_failure_and_span_limits_are_best_effort",
+      "outcome": "failed",
+      "duration_seconds": 0.00020870001753792167,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_usage_only_accepts_provider_nonnegative_integer_fields",
+      "outcome": "failed",
+      "duration_seconds": 0.00019999995129182935,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+      "outcome": "failed",
+      "duration_seconds": 0.00021160003961995244,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_network_timeout_records_cause_without_exception_string",
+      "outcome": "failed",
+      "duration_seconds": 0.0002038999809883535,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_partial_stream_usage_is_preserved_when_stream_is_incomplete",
+      "outcome": "failed",
+      "duration_seconds": 0.00023040000814944506,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_slow_export_timeout_never_logs_late_driver_exception",
+      "outcome": "failed",
+      "duration_seconds": 0.0002710000262595713,
+      "reason": "backend\\conftest.py:13: in chroma_test_directory\n    return tmp_path_factory.mktemp('chroma-tests')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   PermissionError: [WinError 5] 拒绝访问。: '%USERPROFILE%\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-local-user'"
+    }
+  ]
+}

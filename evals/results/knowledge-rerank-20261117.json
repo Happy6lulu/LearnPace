@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-17",
+  "dataset_sha256": "d320618f6a9aa41822ce05a327cc7bead9d7a9dacfd80092289e51d07c1df020",
+  "dataset": {
+    "documents": 1,
+    "parents": 10,
+    "queries": 40,
+    "label_source": "Agent-authored questions; user confirmed all evidence and parent labels before evaluation; not observed user-query logs"
+  },
+  "model": {
+    "embedding": "BAAI/bge-small-zh-v1.5",
+    "reranker": "Xenova/bge-reranker-base",
+    "revision": "280bcc27a84e0b898c251e06fddb25171bd9b101",
+    "onnx": "int8",
+    "provider": "CPUExecutionProvider",
+    "intra_threads": 2,
+    "inter_threads": 1,
+    "batch": 4
+  },
+  "parameters": {
+    "candidates": 20,
+    "top_k": 5,
+    "timeout": 10.0,
+    "threshold": 0.5,
+    "parent_chars": 960,
+    "token_budget": 4096
+  },
+  "metrics": {
+    "before": {
+      "recall_at_5": 0.9375,
+      "mrr_at_5": 0.95,
+      "warm_p95_ms": 41.210199997294694,
+      "requests": 120
+    },
+    "after": {
+      "recall_at_5": 0.9125,
+      "mrr_at_5": 0.9,
+      "warm_p95_ms": 3273.1391999986954,
+      "requests": 120
+    }
+  },
+  "cold_initialization_ms": {
+    "False": 2443.8194999820553,
+    "True": 6084.389700030442
+  },
+  "protocol": "Same frozen parent corpus, candidates, top-5 and token budget. After includes rerank + relevance gate; before disables both. Warm core P95 includes BM25, real BGE, Chroma synchronization, parent lookup/budget; excludes MySQL, HTTP and LLM. Macro parent-level Recall/MRR; nearest-rank P95. Human-confirmed authored questions, not necessarily observed user logs.",
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "analysis": {
+    "reranker_degradations": 0,
+    "rankings_stable_across_three_repeats": true,
+    "after_insufficient_queries": 2,
+    "mrr_improved_query_ids": [
+      "q22",
+      "q32"
+    ],
+    "mrr_regressed_query_ids": [
+      "q01",
+      "q02",
+      "q07",
+      "q10",
+      "q12"
+    ],
+    "recall_regressed_query_ids": [
+      "q01",
+      "q02",
+      "q07"
+    ],
+    "threshold_not_calibrated": true
+  }
+}

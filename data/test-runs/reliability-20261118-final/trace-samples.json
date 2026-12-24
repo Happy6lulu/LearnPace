@@ -1,0 +1,4310 @@
+[
+  {
+    "test": "backend/test_agent_trace.py::test_full_supervisor_forecast_plan_teach_and_history_are_linked",
+    "traceId": "4085ffde4257476ab27c3fe99b7a1f9b",
+    "sessionId": "4fbb8f55-7f2b-468d-85c6-44fb8e53b975",
+    "spans": [
+      {
+        "spanId": "43fb51ca65094c869c83ff770bea667d",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995469631,
+        "endedAt": 1794995471989,
+        "durationMs": 2357.4056,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "parentSpanId": "43fb51ca65094c869c83ff770bea667d",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995469639,
+        "endedAt": 1794995471988,
+        "durationMs": 2348.9496,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "bcf57eface101e62f0c66433d89b50ca28720a2038d1b6e68c56ccd94c870a5f",
+          "cacheHit": false,
+          "knowledgeRag": {
+            "status": "sufficient",
+            "rankingMethod": "weighted_rrf",
+            "relevanceVerified": false,
+            "tokenBudget": 4096,
+            "tokenAccounting": "utf8_byte_upper_bound",
+            "usedTokensOrUpperBound": 895
+          },
+          "parentIds": [
+            "e5d3495c7c6f29dbe1f1d3349692424d30f845785b09c5e5b9e6347656f295ce"
+          ]
+        }
+      },
+      {
+        "spanId": "8b545b25d218444d982f4e5b1ed17001",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995469642,
+        "endedAt": 1794995469648,
+        "durationMs": 6.3979,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "bcf57eface101e62f0c66433d89b50ca28720a2038d1b6e68c56ccd94c870a5f",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "a684574e4f2d4a45b007cb36e9c32543",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995469787,
+        "endedAt": 1794995470110,
+        "durationMs": 323.8021,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "fd56aab3a4a14e7586713cf6299d2a86",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "retrieval.hybrid",
+        "agentRole": "main",
+        "startedAt": 1794995470741,
+        "endedAt": 1794995471040,
+        "durationMs": 298.9178,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "query": {
+            "sha256": "f2d43fc2fedf871dc2b514ff57e28b447c85a10fcdc4fb58269bb9278536b781",
+            "characters": 23
+          },
+          "queryConditions": {
+            "scope": "session-source:4fbb8f55-7f2b-468d-85c6-44fb8e53b975",
+            "learnerScoped": true,
+            "where": null,
+            "minimumVectorSimilarity": 0.55,
+            "topK": 20,
+            "candidatesPerRoute": 20
+          },
+          "weights": {
+            "bm25": 0.55,
+            "vector": 0.45,
+            "rrfK": 60
+          },
+          "corpusRecords": 1,
+          "bm25Candidates": [],
+          "vectorCandidates": [
+            {
+              "id": "73b3336561c2d7ea14045bb6c1169231f79ea83984d501eaad0995084fa6bb2a:0",
+              "rank": 1,
+              "score": 1.0
+            }
+          ],
+          "fusionRanking": [
+            {
+              "id": "73b3336561c2d7ea14045bb6c1169231f79ea83984d501eaad0995084fa6bb2a:0",
+              "sourceRecordId": null,
+              "rank": 1,
+              "score": 0.007377049180327869,
+              "routes": {
+                "vector": {
+                  "rank": 1,
+                  "score": 1.0
+                }
+              }
+            }
+          ],
+          "adoptedRecordIds": [
+            "73b3336561c2d7ea14045bb6c1169231f79ea83984d501eaad0995084fa6bb2a:0"
+          ]
+        }
+      },
+      {
+        "spanId": "46e1dd25511943819380c511f222af0e",
+        "parentSpanId": "fd56aab3a4a14e7586713cf6299d2a86",
+        "name": "retrieval.vector_index",
+        "agentRole": "main",
+        "startedAt": 1794995470741,
+        "endedAt": 1794995471039,
+        "durationMs": 298.6761,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "exactFallback": false
+        }
+      },
+      {
+        "spanId": "8d24cf6354b34d97a51dc7ccc0609e2c",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995471044,
+        "endedAt": 1794995471046,
+        "durationMs": 2.1223,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "forecaster",
+          "route": "forecasting",
+          "forecastBeforeRole": "planner"
+        }
+      },
+      {
+        "spanId": "15086ea79a684e7b8ae9f19677ef357c",
+        "parentSpanId": "8d24cf6354b34d97a51dc7ccc0609e2c",
+        "name": "model.function_calling",
+        "agentRole": "main",
+        "startedAt": 1794995471045,
+        "endedAt": 1794995471046,
+        "durationMs": 0.9003,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "e685809ae1c943ba9022a2f3735c64b2",
+        "parentSpanId": "15086ea79a684e7b8ae9f19677ef357c",
+        "name": "model.http",
+        "agentRole": "main",
+        "startedAt": 1794995471045,
+        "endedAt": 1794995471046,
+        "durationMs": 0.8308,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 30,
+            "completion_tokens": 10,
+            "total_tokens": 40,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "c4094052f7b642cca22bbc29cfa88e8c",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995471047,
+        "endedAt": 1794995471192,
+        "durationMs": 145.4739,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "0bef0081226e4db3ba5e39953da0e311",
+        "parentSpanId": "c4094052f7b642cca22bbc29cfa88e8c",
+        "name": "call_agent",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471047,
+        "endedAt": 1794995471192,
+        "durationMs": 145.43,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "taskType": "forecaster",
+          "runId": "a2c58bcb3443daab08bb36148b994e118db4768feada9c3c7aef18422208fd53"
+        }
+      },
+      {
+        "spanId": "190099fd97fe43a7833bd6a244f4d5d4",
+        "parentSpanId": "0bef0081226e4db3ba5e39953da0e311",
+        "name": "save.agent_run.start",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471047,
+        "endedAt": 1794995471059,
+        "durationMs": 12.8155,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "runId": "a2c58bcb3443daab08bb36148b994e118db4768feada9c3c7aef18422208fd53",
+          "parentRunId": "bcf57eface101e62f0c66433d89b50ca28720a2038d1b6e68c56ccd94c870a5f",
+          "role": "forecaster",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "4407adf34f234c6abe0d21747496ae0b",
+        "parentSpanId": "0bef0081226e4db3ba5e39953da0e311",
+        "name": "duration.predict",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471059,
+        "endedAt": 1794995471176,
+        "durationMs": 116.3538,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "forecastId": "243b2569e6298f137b42013ac5f826653e19d3548047186777914fd0a845cd3f",
+          "cacheHit": false,
+          "prediction": {
+            "lowMinutes": 3.0,
+            "highMinutes": 8.0,
+            "sampleCount": 1,
+            "sampleIds": [
+              "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c"
+            ],
+            "basis": "personal-history",
+            "timingBasis": "foreground-including-wait-v2",
+            "algorithmVersion": "llm-hybrid-quality-v3"
+          },
+          "reasonLocation": "duration_forecasts.result.reason (user-visible justification, not chain of thought)"
+        }
+      },
+      {
+        "spanId": "d5f6693177c8405783d99020db37e959",
+        "parentSpanId": "4407adf34f234c6abe0d21747496ae0b",
+        "name": "model.complete",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471062,
+        "endedAt": 1794995471064,
+        "durationMs": 1.9252,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "model": "deepseek-flash",
+          "outputSchema": "DurationProposal"
+        }
+      },
+      {
+        "spanId": "1920eff020b0465da48042f9527e949a",
+        "parentSpanId": "d5f6693177c8405783d99020db37e959",
+        "name": "model.http",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471064,
+        "endedAt": 1794995471064,
+        "durationMs": 0.5212,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "f86f3c53fd81415ba26484265b33fdfc",
+        "parentSpanId": "d5f6693177c8405783d99020db37e959",
+        "name": "model.validate",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471064,
+        "endedAt": 1794995471064,
+        "durationMs": 0.0703,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster"
+        }
+      },
+      {
+        "spanId": "baa909a3af3640cd9b8a71ad58bac009",
+        "parentSpanId": "4407adf34f234c6abe0d21747496ae0b",
+        "name": "duration.history",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471064,
+        "endedAt": 1794995471160,
+        "durationMs": 95.2065,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "queryConditions": {
+            "learnerScoped": true,
+            "kind": "learning",
+            "beforeMs": 1794995471064.0315,
+            "excludeCurrentSession": true,
+            "completed": true,
+            "disputed": false,
+            "timingValid": true,
+            "eligible": true,
+            "positiveDuration": true,
+            "wholeTask": true,
+            "qualityPolicy": "duration-quality-v1"
+          },
+          "historyQuality": [
+            {
+              "id": "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c",
+              "policyVersion": "duration-quality-v1",
+              "unusual": false,
+              "peerCount": 0,
+              "outlierWeight": 1.0,
+              "recencyWeight": 0.999999810397924,
+              "selectionScore": 0.016393439514720064
+            }
+          ],
+          "adoptedHistory": [
+            {
+              "id": "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c",
+              "actualSeconds": 120.0,
+              "timingBasis": "foreground-including-wait-v2"
+            }
+          ]
+        }
+      },
+      {
+        "spanId": "61e211952c9c47f4a9d3ce68a0664dec",
+        "parentSpanId": "baa909a3af3640cd9b8a71ad58bac009",
+        "name": "retrieval.hybrid",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471066,
+        "endedAt": 1794995471160,
+        "durationMs": 93.3362,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "query": {
+            "sha256": "b0365ac6a2048571c87e52a29bdf90fe3d2c07387f2c30560669bb9c6f6fa440",
+            "characters": 18
+          },
+          "queryConditions": {
+            "scope": "learning",
+            "learnerScoped": true,
+            "where": null,
+            "minimumVectorSimilarity": 0.55,
+            "topK": 40,
+            "candidatesPerRoute": 20
+          },
+          "weights": {
+            "bm25": 0.55,
+            "vector": 0.45,
+            "rrfK": 60
+          },
+          "corpusRecords": 1,
+          "bm25Candidates": [
+            {
+              "id": "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c",
+              "rank": 1,
+              "score": 0.8630462173553426
+            }
+          ],
+          "vectorCandidates": [
+            {
+              "id": "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c",
+              "rank": 1,
+              "score": 1.0
+            }
+          ],
+          "fusionRanking": [
+            {
+              "id": "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c",
+              "sourceRecordId": "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c",
+              "rank": 1,
+              "score": 0.01639344262295082,
+              "routes": {
+                "bm25": {
+                  "rank": 1,
+                  "score": 0.8630462173553426
+                },
+                "vector": {
+                  "rank": 1,
+                  "score": 1.0
+                }
+              }
+            }
+          ],
+          "adoptedRecordIds": [
+            "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c"
+          ]
+        }
+      },
+      {
+        "spanId": "ea8b7934219d418383244c42f17048be",
+        "parentSpanId": "61e211952c9c47f4a9d3ce68a0664dec",
+        "name": "retrieval.vector_index",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471066,
+        "endedAt": 1794995471160,
+        "durationMs": 93.1387,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "exactFallback": false
+        }
+      },
+      {
+        "spanId": "6a654c4b299347a5acddef16da87e497",
+        "parentSpanId": "4407adf34f234c6abe0d21747496ae0b",
+        "name": "model.complete",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471160,
+        "endedAt": 1794995471161,
+        "durationMs": 1.0313,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "model": "deepseek-flash",
+          "outputSchema": "DurationJudgment"
+        }
+      },
+      {
+        "spanId": "c5e764c731d541a78dd7e4ca06a9a265",
+        "parentSpanId": "6a654c4b299347a5acddef16da87e497",
+        "name": "model.http",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471161,
+        "endedAt": 1794995471161,
+        "durationMs": 0.4796,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "46bba00271cb4e20a90a31669549c075",
+        "parentSpanId": "6a654c4b299347a5acddef16da87e497",
+        "name": "model.validate",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471161,
+        "endedAt": 1794995471161,
+        "durationMs": 0.0556,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster"
+        }
+      },
+      {
+        "spanId": "772e16e46aa343afb9036e10a0494a8b",
+        "parentSpanId": "4407adf34f234c6abe0d21747496ae0b",
+        "name": "save.forecast",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471161,
+        "endedAt": 1794995471176,
+        "durationMs": 15.0555,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "forecastId": "243b2569e6298f137b42013ac5f826653e19d3548047186777914fd0a845cd3f",
+          "sampleIds": [
+            "767129664363c6bb57b85cc9871a5e2c2c4c7ea621a762bf49c4785840fff16c"
+          ]
+        }
+      },
+      {
+        "spanId": "7dbbad36df654350b7f0379f3cb49361",
+        "parentSpanId": "0bef0081226e4db3ba5e39953da0e311",
+        "name": "save.agent_run.finish",
+        "agentRole": "forecaster",
+        "startedAt": 1794995471177,
+        "endedAt": 1794995471192,
+        "durationMs": 15.2919,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "forecaster",
+          "runId": "a2c58bcb3443daab08bb36148b994e118db4768feada9c3c7aef18422208fd53",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "c51d0b2718224efb83359e9f06987be8",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995471194,
+        "endedAt": 1794995471236,
+        "durationMs": 41.6674,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "670fcdc322554e47a8f62f4ba7e21493",
+        "parentSpanId": "c51d0b2718224efb83359e9f06987be8",
+        "name": "call_agent",
+        "agentRole": "planner",
+        "startedAt": 1794995471194,
+        "endedAt": 1794995471236,
+        "durationMs": 41.6114,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "planner",
+          "taskType": "planner",
+          "runId": "d9a7be26484c9aaef52d852434b6dce3baad77e21a319aa9aa8e037de922e7a3"
+        }
+      },
+      {
+        "spanId": "9939ac1b181a47979036d34309962e49",
+        "parentSpanId": "670fcdc322554e47a8f62f4ba7e21493",
+        "name": "save.agent_run.start",
+        "agentRole": "planner",
+        "startedAt": 1794995471194,
+        "endedAt": 1794995471206,
+        "durationMs": 11.3141,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "planner",
+          "runId": "d9a7be26484c9aaef52d852434b6dce3baad77e21a319aa9aa8e037de922e7a3",
+          "parentRunId": "bcf57eface101e62f0c66433d89b50ca28720a2038d1b6e68c56ccd94c870a5f",
+          "role": "planner",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "c43dcca5ffab41f2b3956ff33541f82b",
+        "parentSpanId": "670fcdc322554e47a8f62f4ba7e21493",
+        "name": "model.complete",
+        "agentRole": "planner",
+        "startedAt": 1794995471207,
+        "endedAt": 1794995471221,
+        "durationMs": 14.8155,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "planner",
+          "model": "deepseek-flash",
+          "outputSchema": "PlanReply"
+        }
+      },
+      {
+        "spanId": "d62b93292af2432699839a5468b27f3c",
+        "parentSpanId": "c43dcca5ffab41f2b3956ff33541f82b",
+        "name": "model.http",
+        "agentRole": "planner",
+        "startedAt": 1794995471221,
+        "endedAt": 1794995471221,
+        "durationMs": 0.7033,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "planner",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "6cc740d335984a239b662c70f4de4a9e",
+        "parentSpanId": "c43dcca5ffab41f2b3956ff33541f82b",
+        "name": "model.validate",
+        "agentRole": "planner",
+        "startedAt": 1794995471221,
+        "endedAt": 1794995471221,
+        "durationMs": 0.0981,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "planner"
+        }
+      },
+      {
+        "spanId": "d87ce3beb70c47439eff2d6ab49f3c94",
+        "parentSpanId": "670fcdc322554e47a8f62f4ba7e21493",
+        "name": "save.agent_run.finish",
+        "agentRole": "planner",
+        "startedAt": 1794995471221,
+        "endedAt": 1794995471236,
+        "durationMs": 14.1456,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "planner",
+          "runId": "d9a7be26484c9aaef52d852434b6dce3baad77e21a319aa9aa8e037de922e7a3",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "5ca343c261af495da97636909fc4b541",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "save.checkpoint",
+        "agentRole": "main",
+        "startedAt": 1794995471237,
+        "endedAt": 1794995471254,
+        "durationMs": 16.3227,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "revision": 1,
+          "phase": "teaching"
+        }
+      },
+      {
+        "spanId": "5b386e0f96e546cd8f74e7555c2c0d83",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "retrieval.hybrid",
+        "agentRole": "main",
+        "startedAt": 1794995471274,
+        "endedAt": 1794995471285,
+        "durationMs": 10.6169,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "query": {
+            "sha256": "f2d43fc2fedf871dc2b514ff57e28b447c85a10fcdc4fb58269bb9278536b781",
+            "characters": 23
+          },
+          "queryConditions": {
+            "scope": "session-source:4fbb8f55-7f2b-468d-85c6-44fb8e53b975",
+            "learnerScoped": true,
+            "where": null,
+            "minimumVectorSimilarity": 0.55,
+            "topK": 20,
+            "candidatesPerRoute": 20
+          },
+          "weights": {
+            "bm25": 0.55,
+            "vector": 0.45,
+            "rrfK": 60
+          },
+          "corpusRecords": 1,
+          "bm25Candidates": [],
+          "vectorCandidates": [
+            {
+              "id": "73b3336561c2d7ea14045bb6c1169231f79ea83984d501eaad0995084fa6bb2a:0",
+              "rank": 1,
+              "score": 1.0
+            }
+          ],
+          "fusionRanking": [
+            {
+              "id": "73b3336561c2d7ea14045bb6c1169231f79ea83984d501eaad0995084fa6bb2a:0",
+              "sourceRecordId": null,
+              "rank": 1,
+              "score": 0.007377049180327869,
+              "routes": {
+                "vector": {
+                  "rank": 1,
+                  "score": 1.0
+                }
+              }
+            }
+          ],
+          "adoptedRecordIds": [
+            "73b3336561c2d7ea14045bb6c1169231f79ea83984d501eaad0995084fa6bb2a:0"
+          ]
+        }
+      },
+      {
+        "spanId": "1f8c7fd70d104e2b8ec2222e1104004e",
+        "parentSpanId": "5b386e0f96e546cd8f74e7555c2c0d83",
+        "name": "retrieval.vector_index",
+        "agentRole": "main",
+        "startedAt": 1794995471275,
+        "endedAt": 1794995471285,
+        "durationMs": 10.3859,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "exactFallback": false
+        }
+      },
+      {
+        "spanId": "cc35ec49c7f24712b154b32c41795206",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995471292,
+        "endedAt": 1794995471949,
+        "durationMs": 657.5071,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "45616d4ae97c4a9fb7ad84ea066f20fa",
+        "parentSpanId": "cc35ec49c7f24712b154b32c41795206",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995471292,
+        "endedAt": 1794995471949,
+        "durationMs": 657.4645,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "b9f426b691782998801d3b96869c59323585c5537a157dc725ee05e14656cb37"
+        }
+      },
+      {
+        "spanId": "9831ca2517c44b7c9886703df6cd4b0a",
+        "parentSpanId": "45616d4ae97c4a9fb7ad84ea066f20fa",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995471292,
+        "endedAt": 1794995471303,
+        "durationMs": 10.8545,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "b9f426b691782998801d3b96869c59323585c5537a157dc725ee05e14656cb37",
+          "parentRunId": "bcf57eface101e62f0c66433d89b50ca28720a2038d1b6e68c56ccd94c870a5f",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "f5e4f81ad954412687b297921b03d4ba",
+        "parentSpanId": "45616d4ae97c4a9fb7ad84ea066f20fa",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995471901,
+        "endedAt": 1794995471903,
+        "durationMs": 1.661,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "EvidenceDecision"
+        }
+      },
+      {
+        "spanId": "d10f006b015e497f9c0e3399f1e5a9fa",
+        "parentSpanId": "f5e4f81ad954412687b297921b03d4ba",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995471902,
+        "endedAt": 1794995471903,
+        "durationMs": 1.0668,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "fccc35d659144718b48a8074d45cc344",
+        "parentSpanId": "f5e4f81ad954412687b297921b03d4ba",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995471903,
+        "endedAt": 1794995471903,
+        "durationMs": 0.0588,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "aeb5c316d1b942368d21985360645d49",
+        "parentSpanId": "45616d4ae97c4a9fb7ad84ea066f20fa",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995471903,
+        "endedAt": 1794995471914,
+        "durationMs": 11.2173,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "f1aeae6445044d40a87265dbe361fb9c",
+        "parentSpanId": "aeb5c316d1b942368d21985360645d49",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995471913,
+        "endedAt": 1794995471914,
+        "durationMs": 0.5505,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "6d921ed4beb443b2ad9d9e2f281b9251",
+        "parentSpanId": "aeb5c316d1b942368d21985360645d49",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995471914,
+        "endedAt": 1794995471914,
+        "durationMs": 0.0682,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "5f7a93cc4a19487791c40ce146ddeb81",
+        "parentSpanId": "45616d4ae97c4a9fb7ad84ea066f20fa",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995471931,
+        "endedAt": 1794995471949,
+        "durationMs": 17.1456,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "b9f426b691782998801d3b96869c59323585c5537a157dc725ee05e14656cb37",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "a354c0d959b34e70998eb24a039bfcc6",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "save.checkpoint",
+        "agentRole": "main",
+        "startedAt": 1794995471950,
+        "endedAt": 1794995471959,
+        "durationMs": 9.2548,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "revision": 2,
+          "phase": "awaiting-answer"
+        }
+      },
+      {
+        "spanId": "afa0e5deb4b24185bb7efd8b12690996",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "save.checkpoint",
+        "agentRole": "main",
+        "startedAt": 1794995471962,
+        "endedAt": 1794995471970,
+        "durationMs": 8.8812,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "revision": 3,
+          "phase": "awaiting-answer"
+        }
+      },
+      {
+        "spanId": "9cb2666027e04886b68ebc0a11df1175",
+        "parentSpanId": "dd4357d55e5c461b8c1078057fe6bd52",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995471971,
+        "endedAt": 1794995471980,
+        "durationMs": 8.3979,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "bcf57eface101e62f0c66433d89b50ca28720a2038d1b6e68c56ccd94c870a5f",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_provider_failure_has_status_reason_and_unknown_usage_without_body",
+    "traceId": "14cd978720ea460880f1b9b0d348265f",
+    "sessionId": "b6010afe-7934-46ad-9fce-21fcaf0bae02",
+    "spans": [
+      {
+        "spanId": "a57d7dccf52d4bd3825fc0ec2f1a73d4",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995472301,
+        "endedAt": 1794995472739,
+        "durationMs": 438.3907,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 502
+        }
+      },
+      {
+        "spanId": "760e5076687446709928da9bd9c89c66",
+        "parentSpanId": "a57d7dccf52d4bd3825fc0ec2f1a73d4",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995472307,
+        "endedAt": 1794995472738,
+        "durationMs": 431.5115,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main",
+          "runId": "9628795e064e31c205cc280e77a788824fc4886e3c33bb6fa0ed883cc1567288",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "012047d05317442a87c2f90f3e95b391",
+        "parentSpanId": "760e5076687446709928da9bd9c89c66",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995472309,
+        "endedAt": 1794995472323,
+        "durationMs": 14.5548,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "9628795e064e31c205cc280e77a788824fc4886e3c33bb6fa0ed883cc1567288",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "b482e44f6950442d990e0536d4daf7a3",
+        "parentSpanId": "760e5076687446709928da9bd9c89c66",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995472342,
+        "endedAt": 1794995472663,
+        "durationMs": 321.607,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "83c5f77aadbd4b678fc3edf756498f4b",
+        "parentSpanId": "760e5076687446709928da9bd9c89c66",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995472667,
+        "endedAt": 1794995472668,
+        "durationMs": 0.1013,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "4b63fdbf51684db6958042847e017916",
+        "parentSpanId": "760e5076687446709928da9bd9c89c66",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995472669,
+        "endedAt": 1794995472705,
+        "durationMs": 37.4114,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "5d546724a4ee4871b405bba08a00abbb",
+        "parentSpanId": "4b63fdbf51684db6958042847e017916",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995472669,
+        "endedAt": 1794995472705,
+        "durationMs": 37.367,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "7a67dc5c75bd6e9af23f7a8d7284a941d25a9bc31460817063ee74afae07b383"
+        }
+      },
+      {
+        "spanId": "ff94242400d149c89cb1f993b5bc9cd6",
+        "parentSpanId": "5d546724a4ee4871b405bba08a00abbb",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995472669,
+        "endedAt": 1794995472685,
+        "durationMs": 16.4061,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "7a67dc5c75bd6e9af23f7a8d7284a941d25a9bc31460817063ee74afae07b383",
+          "parentRunId": "9628795e064e31c205cc280e77a788824fc4886e3c33bb6fa0ed883cc1567288",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "c4856b38bf4e4396937d18468fe8fb71",
+        "parentSpanId": "5d546724a4ee4871b405bba08a00abbb",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995472685,
+        "endedAt": 1794995472696,
+        "durationMs": 9.9355,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "ff5409dd43434175b635ba5f9b8f4263",
+        "parentSpanId": "c4856b38bf4e4396937d18468fe8fb71",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995472695,
+        "endedAt": 1794995472696,
+        "durationMs": 0.438,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "status": "unknown"
+          },
+          "stream": false,
+          "upstreamStatus": 429
+        }
+      },
+      {
+        "spanId": "39c2f1115ea845c9834a1a3dbc5d8b28",
+        "parentSpanId": "5d546724a4ee4871b405bba08a00abbb",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995472696,
+        "endedAt": 1794995472705,
+        "durationMs": 9.9774,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "7a67dc5c75bd6e9af23f7a8d7284a941d25a9bc31460817063ee74afae07b383",
+          "savedStatus": "failed"
+        }
+      },
+      {
+        "spanId": "3c137e46c32f4fc2adc98a48b02ee26a",
+        "parentSpanId": "760e5076687446709928da9bd9c89c66",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995472706,
+        "endedAt": 1794995472721,
+        "durationMs": 15.4085,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "9628795e064e31c205cc280e77a788824fc4886e3c33bb6fa0ed883cc1567288",
+          "savedStatus": "failed"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_stream_final_usage_frame_keeps_producer_context_and_done_trace",
+    "traceId": "16176db25fb64fdbab236f7894ad90ae",
+    "sessionId": "b05ab769-3cc7-465e-a853-a2806c9a146d",
+    "spans": [
+      {
+        "spanId": "4bf96ecf0a8c472fbbc903979309db2a",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995473025,
+        "endedAt": 1794995473574,
+        "durationMs": 548.6548,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat/stream",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "93dc60544a8240b0842db88837ba90fe",
+        "parentSpanId": "4bf96ecf0a8c472fbbc903979309db2a",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995473032,
+        "endedAt": 1794995473573,
+        "durationMs": 540.1769,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c3acfb2745d27dac4d9311d53f319b94caab4807dee52626698ff690061fc74d",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "29c201ee4f094a648590d04d934a5f5b",
+        "parentSpanId": "93dc60544a8240b0842db88837ba90fe",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995473035,
+        "endedAt": 1794995473053,
+        "durationMs": 18.0088,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c3acfb2745d27dac4d9311d53f319b94caab4807dee52626698ff690061fc74d",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "b1e8ab65da374739ab526381a4394239",
+        "parentSpanId": "93dc60544a8240b0842db88837ba90fe",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995473211,
+        "endedAt": 1794995473533,
+        "durationMs": 322.0019,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "5a05144300bf4063a53c081a68772edc",
+        "parentSpanId": "93dc60544a8240b0842db88837ba90fe",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995473537,
+        "endedAt": 1794995473537,
+        "durationMs": 0.0738,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "9e2c0d1b426040ee9a4c9c45108ee9b9",
+        "parentSpanId": "93dc60544a8240b0842db88837ba90fe",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995473537,
+        "endedAt": 1794995473561,
+        "durationMs": 23.0205,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "d9102eb15add4753bc9d3bb45141e9a9",
+        "parentSpanId": "9e2c0d1b426040ee9a4c9c45108ee9b9",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995473537,
+        "endedAt": 1794995473561,
+        "durationMs": 22.9841,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "a86dd683cea0027d4c038a256d643212cf75c83eb276c1514947bcfbb0ab2238"
+        }
+      },
+      {
+        "spanId": "8255e78147f24f6ab962b0f9266d4ea2",
+        "parentSpanId": "d9102eb15add4753bc9d3bb45141e9a9",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995473537,
+        "endedAt": 1794995473542,
+        "durationMs": 4.6701,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "a86dd683cea0027d4c038a256d643212cf75c83eb276c1514947bcfbb0ab2238",
+          "parentRunId": "c3acfb2745d27dac4d9311d53f319b94caab4807dee52626698ff690061fc74d",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "112e0d646eec4162acdfbe10a38f832b",
+        "parentSpanId": "d9102eb15add4753bc9d3bb45141e9a9",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995473543,
+        "endedAt": 1794995473554,
+        "durationMs": 11.755,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "b4e4e803a9a74e918bcf6eb17e3dc305",
+        "parentSpanId": "112e0d646eec4162acdfbe10a38f832b",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995473553,
+        "endedAt": 1794995473554,
+        "durationMs": 1.4863,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 20,
+            "completion_tokens": 5,
+            "total_tokens": 25,
+            "status": "known"
+          },
+          "stream": true,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "bd242f568264498a8a16f7f288acb0ec",
+        "parentSpanId": "112e0d646eec4162acdfbe10a38f832b",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995473554,
+        "endedAt": 1794995473554,
+        "durationMs": 0.1147,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "786e881dc2fe4599b97002296cd404c9",
+        "parentSpanId": "d9102eb15add4753bc9d3bb45141e9a9",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995473554,
+        "endedAt": 1794995473561,
+        "durationMs": 5.4543,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "a86dd683cea0027d4c038a256d643212cf75c83eb276c1514947bcfbb0ab2238",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "eea9e639c9d149d38bbec822b246f158",
+        "parentSpanId": "93dc60544a8240b0842db88837ba90fe",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995473563,
+        "endedAt": 1794995473567,
+        "durationMs": 5.1351,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c3acfb2745d27dac4d9311d53f319b94caab4807dee52626698ff690061fc74d",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_stream_error_is_failed_even_when_http_status_is_200",
+    "traceId": "778913538faf4d319ec98456414f26fb",
+    "sessionId": "6aa37d18-4294-4566-a70f-f8e880b72787",
+    "spans": [
+      {
+        "spanId": "4cf1f1f751314aad9e78e48a1eab2ff2",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995473813,
+        "endedAt": 1794995474193,
+        "durationMs": 379.7032,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "path": "/api/chat/stream",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "b584429c82d64d928d2c2b750e5bd2de",
+        "parentSpanId": "4cf1f1f751314aad9e78e48a1eab2ff2",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995473819,
+        "endedAt": 1794995474192,
+        "durationMs": 372.9866,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main",
+          "runId": "37e4304f2c9acb06902f2cd5b91f0f18aec394dde6370835bd6f4f369b8eecaa",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "c845a5f98f774cd19970e24de5dbdb10",
+        "parentSpanId": "b584429c82d64d928d2c2b750e5bd2de",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995473823,
+        "endedAt": 1794995473828,
+        "durationMs": 5.9334,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "37e4304f2c9acb06902f2cd5b91f0f18aec394dde6370835bd6f4f369b8eecaa",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "2a54261c3f7342369cb427a78f614320",
+        "parentSpanId": "b584429c82d64d928d2c2b750e5bd2de",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995473839,
+        "endedAt": 1794995474158,
+        "durationMs": 319.1078,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "b486405b4d6b49e6892f5d996f845eb6",
+        "parentSpanId": "b584429c82d64d928d2c2b750e5bd2de",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995474162,
+        "endedAt": 1794995474162,
+        "durationMs": 0.0817,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "8ca00f87e5004775950fb036723d042f",
+        "parentSpanId": "b584429c82d64d928d2c2b750e5bd2de",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995474162,
+        "endedAt": 1794995474185,
+        "durationMs": 23.0479,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "9ad5673215b746bbb4f0d30831f5676d",
+        "parentSpanId": "8ca00f87e5004775950fb036723d042f",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995474162,
+        "endedAt": 1794995474185,
+        "durationMs": 23.0057,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "e538106a012b55e6396f9b12cf61c50eac182e91c672a0a8b1b7b175434d4dec"
+        }
+      },
+      {
+        "spanId": "ecf4bb1b35e74ceeb8b582826fa137a0",
+        "parentSpanId": "9ad5673215b746bbb4f0d30831f5676d",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995474162,
+        "endedAt": 1794995474167,
+        "durationMs": 5.4965,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "e538106a012b55e6396f9b12cf61c50eac182e91c672a0a8b1b7b175434d4dec",
+          "parentRunId": "37e4304f2c9acb06902f2cd5b91f0f18aec394dde6370835bd6f4f369b8eecaa",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "589b2d1cbccc4d4894229e84581734ae",
+        "parentSpanId": "9ad5673215b746bbb4f0d30831f5676d",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995474168,
+        "endedAt": 1794995474181,
+        "durationMs": 12.5815,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "341a7e4ded424204b69ac6a48ca111e7",
+        "parentSpanId": "589b2d1cbccc4d4894229e84581734ae",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995474181,
+        "endedAt": 1794995474181,
+        "durationMs": 0.4568,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "status": "unknown"
+          },
+          "stream": true,
+          "upstreamStatus": 500
+        }
+      },
+      {
+        "spanId": "4dd5e293a02d48908ee241c9290ba906",
+        "parentSpanId": "9ad5673215b746bbb4f0d30831f5676d",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995474182,
+        "endedAt": 1794995474185,
+        "durationMs": 3.9232,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "e538106a012b55e6396f9b12cf61c50eac182e91c672a0a8b1b7b175434d4dec",
+          "savedStatus": "failed"
+        }
+      },
+      {
+        "spanId": "999de7a44c624e31bb438f1aed9e2b92",
+        "parentSpanId": "b584429c82d64d928d2c2b750e5bd2de",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995474185,
+        "endedAt": 1794995474189,
+        "durationMs": 3.1702,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "37e4304f2c9acb06902f2cd5b91f0f18aec394dde6370835bd6f4f369b8eecaa",
+          "savedStatus": "failed"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+    "traceId": "bfbdba518ac64dacba763854a7fd632c",
+    "sessionId": "be303476b6d7425f9044e0f79f0b98a0",
+    "spans": [
+      {
+        "spanId": "c14f8d8215e24befb7845680b88d2b0f",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995474465,
+        "endedAt": 1794995474932,
+        "durationMs": 468.1055,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "9f22b80423934328a2b4c804691205b7",
+        "parentSpanId": "c14f8d8215e24befb7845680b88d2b0f",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995474474,
+        "endedAt": 1794995474932,
+        "durationMs": 458.3074,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "f4e0b2f2f39ba461f5493830fefbdd03af7f8b059c985f7af3b3715483b42ff9",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "06cb04358ba34e2aaf3e665eb1c768c2",
+        "parentSpanId": "9f22b80423934328a2b4c804691205b7",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995474476,
+        "endedAt": 1794995474511,
+        "durationMs": 34.5328,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "f4e0b2f2f39ba461f5493830fefbdd03af7f8b059c985f7af3b3715483b42ff9",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "1a015717c3d648fd8aa7c0a13dbaa12c",
+        "parentSpanId": "9f22b80423934328a2b4c804691205b7",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995474522,
+        "endedAt": 1794995474841,
+        "durationMs": 320.1207,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "c332d774880f463980a75affc0c382bf",
+        "parentSpanId": "9f22b80423934328a2b4c804691205b7",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995474847,
+        "endedAt": 1794995474847,
+        "durationMs": 0.0855,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "4b705194d6234ad097bc4a10ec0128aa",
+        "parentSpanId": "9f22b80423934328a2b4c804691205b7",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995474847,
+        "endedAt": 1794995474920,
+        "durationMs": 73.5433,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "81599d236bad40f48f131465e7ec582b",
+        "parentSpanId": "4b705194d6234ad097bc4a10ec0128aa",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995474847,
+        "endedAt": 1794995474920,
+        "durationMs": 73.4962,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "ac0fe2ca6920c1662e3b550a961ee459e923c3355456dd5f59910fca14ca7306"
+        }
+      },
+      {
+        "spanId": "c4f403927f2d44eaa53f2517ee001ad3",
+        "parentSpanId": "81599d236bad40f48f131465e7ec582b",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995474847,
+        "endedAt": 1794995474853,
+        "durationMs": 5.4687,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "ac0fe2ca6920c1662e3b550a961ee459e923c3355456dd5f59910fca14ca7306",
+          "parentRunId": "f4e0b2f2f39ba461f5493830fefbdd03af7f8b059c985f7af3b3715483b42ff9",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "be726c97af4c4a4da59285ba7bfac044",
+        "parentSpanId": "81599d236bad40f48f131465e7ec582b",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995474853,
+        "endedAt": 1794995474915,
+        "durationMs": 61.5755,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "5334d94f8c164c3ab415af324a4b6a04",
+        "parentSpanId": "be726c97af4c4a4da59285ba7bfac044",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995474864,
+        "endedAt": 1794995474915,
+        "durationMs": 51.3318,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 22,
+            "completion_tokens": 2,
+            "total_tokens": 24,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "092e9d71ddda4ef0ba87edb7fcfda665",
+        "parentSpanId": "be726c97af4c4a4da59285ba7bfac044",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995474915,
+        "endedAt": 1794995474915,
+        "durationMs": 0.0682,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "0c08716f1b984502b9164da499797f46",
+        "parentSpanId": "81599d236bad40f48f131465e7ec582b",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995474916,
+        "endedAt": 1794995474920,
+        "durationMs": 4.6073,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "ac0fe2ca6920c1662e3b550a961ee459e923c3355456dd5f59910fca14ca7306",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "5ae92d683cd74e6ca49eb7d0e0d480c5",
+        "parentSpanId": "9f22b80423934328a2b4c804691205b7",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995474924,
+        "endedAt": 1794995474929,
+        "durationMs": 4.5044,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "f4e0b2f2f39ba461f5493830fefbdd03af7f8b059c985f7af3b3715483b42ff9",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+    "traceId": "fc682391839342e8a2b7745fbb6e6578",
+    "sessionId": "13653cd8-1a30-44d6-b907-42d30bf55d3a",
+    "spans": [
+      {
+        "spanId": "d719f4c159a94b4bafc1b0c83a45c1fa",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995474473,
+        "endedAt": 1794995474935,
+        "durationMs": 462.1537,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "fcc086de432740bab996489973cd4e5b",
+        "parentSpanId": "d719f4c159a94b4bafc1b0c83a45c1fa",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995474475,
+        "endedAt": 1794995474934,
+        "durationMs": 458.6846,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "b884bb1c2673da2b3a5cc6ad95443760ab43fae777842db1c8ba447ff37fba31",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "9214f630c8b149c5b377b052436fdc98",
+        "parentSpanId": "fcc086de432740bab996489973cd4e5b",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995474512,
+        "endedAt": 1794995474520,
+        "durationMs": 9.1342,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "b884bb1c2673da2b3a5cc6ad95443760ab43fae777842db1c8ba447ff37fba31",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "9551425b88a1444fa7ad254dc9e744da",
+        "parentSpanId": "fcc086de432740bab996489973cd4e5b",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995474533,
+        "endedAt": 1794995474866,
+        "durationMs": 332.8901,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "6c2e67d3b8674d038abc4cf4638edcd9",
+        "parentSpanId": "fcc086de432740bab996489973cd4e5b",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995474870,
+        "endedAt": 1794995474870,
+        "durationMs": 0.0812,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "2ce13ac78a8142beb2032fbffa867583",
+        "parentSpanId": "fcc086de432740bab996489973cd4e5b",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995474870,
+        "endedAt": 1794995474921,
+        "durationMs": 51.6306,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "da318fa16f48448393bc475a95afd254",
+        "parentSpanId": "2ce13ac78a8142beb2032fbffa867583",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995474870,
+        "endedAt": 1794995474921,
+        "durationMs": 51.5933,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "481b0330e6ede9cf8b74b9a28673f4b2b39a8d0ef86d5caf1ca33b5ff807db84"
+        }
+      },
+      {
+        "spanId": "c7df3fbb81344b529744fb95d7cfee1e",
+        "parentSpanId": "da318fa16f48448393bc475a95afd254",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995474870,
+        "endedAt": 1794995474875,
+        "durationMs": 5.3428,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "481b0330e6ede9cf8b74b9a28673f4b2b39a8d0ef86d5caf1ca33b5ff807db84",
+          "parentRunId": "b884bb1c2673da2b3a5cc6ad95443760ab43fae777842db1c8ba447ff37fba31",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "fb9a855572384e8e880d2a294831877c",
+        "parentSpanId": "da318fa16f48448393bc475a95afd254",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995474876,
+        "endedAt": 1794995474916,
+        "durationMs": 39.5265,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "7c89e6ef163e4bfeb665b04ce58b51a0",
+        "parentSpanId": "fb9a855572384e8e880d2a294831877c",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995474886,
+        "endedAt": 1794995474916,
+        "durationMs": 29.4549,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 11,
+            "completion_tokens": 2,
+            "total_tokens": 13,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "b01b64d9349b4e6687042f3c7c5766f8",
+        "parentSpanId": "fb9a855572384e8e880d2a294831877c",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995474916,
+        "endedAt": 1794995474916,
+        "durationMs": 0.081,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "0110220c93d740bbbccfad8a56fa4acd",
+        "parentSpanId": "da318fa16f48448393bc475a95afd254",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995474916,
+        "endedAt": 1794995474921,
+        "durationMs": 5.6153,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "481b0330e6ede9cf8b74b9a28673f4b2b39a8d0ef86d5caf1ca33b5ff807db84",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "887357af3adb4504ba357f7a2ac84b38",
+        "parentSpanId": "fcc086de432740bab996489973cd4e5b",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995474925,
+        "endedAt": 1794995474930,
+        "durationMs": 4.5866,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "b884bb1c2673da2b3a5cc6ad95443760ab43fae777842db1c8ba447ff37fba31",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "traceId": "82f7917f268546a39144dce7cdaf4f20",
+    "sessionId": "11bfa869-b59b-433c-a2c1-252f65b134ac",
+    "spans": [
+      {
+        "spanId": "fc70a23342d24c55b27a47948231472b",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995476211,
+        "endedAt": 1794995476602,
+        "durationMs": 390.9976,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "03cd7913a72544b7b99af4c45a530a76",
+        "parentSpanId": "fc70a23342d24c55b27a47948231472b",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995476219,
+        "endedAt": 1794995476602,
+        "durationMs": 381.6415,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "8fe9debbd93d45e6bbe3272e37cd4801",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995476222,
+        "endedAt": 1794995476232,
+        "durationMs": 9.7096,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "404079168a22487483c0be023d47c830",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995476247,
+        "endedAt": 1794995476569,
+        "durationMs": 321.1248,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "3d12a1c148d54d43adc8b50395c526c8",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476573,
+        "durationMs": 0.0745,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "e61396e3207f49d0b4640783b7093db4",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476594,
+        "durationMs": 20.746,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "parentSpanId": "e61396e3207f49d0b4640783b7093db4",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476594,
+        "durationMs": 20.7087,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "bd45361d58d83393adf99fc7e54ab1b62d9a1931c1aef89ba70366947518fa50"
+        }
+      },
+      {
+        "spanId": "c141c95964c24b218c5f689dbdb705a7",
+        "parentSpanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476579,
+        "durationMs": 5.5485,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "bd45361d58d83393adf99fc7e54ab1b62d9a1931c1aef89ba70366947518fa50",
+          "parentRunId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "12fe7212f515444a92c4c2812efd74ac",
+        "parentSpanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995476579,
+        "endedAt": 1794995476590,
+        "durationMs": 10.8099,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "15d0ac5bfa944bf1880f778b1698c3b3",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995476589,
+        "endedAt": 1794995476589,
+        "durationMs": 0.4247,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 8,
+            "completion_tokens": 1,
+            "total_tokens": 9,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "f3dd181e8739463185504e7281fcef2b",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995476589,
+        "endedAt": 1794995476589,
+        "durationMs": 0.0376,
+        "status": "failed",
+        "error": {
+          "type": "JSONDecodeError",
+          "statusCode": null,
+          "reason": "invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "07ab85f0df1e44c6a9eccc5881d8ba9e",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995476590,
+        "endedAt": 1794995476590,
+        "durationMs": 0.3337,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "status": "unknown"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "ab68a12139f446ffbbcc86f02119bbbf",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995476590,
+        "endedAt": 1794995476590,
+        "durationMs": 0.0481,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "5bc43b8a51314de48e274a17016836bc",
+        "parentSpanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995476590,
+        "endedAt": 1794995476594,
+        "durationMs": 3.4839,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "bd45361d58d83393adf99fc7e54ab1b62d9a1931c1aef89ba70366947518fa50",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "2969e25bf28b4fbcb36efed74934b599",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995476595,
+        "endedAt": 1794995476599,
+        "durationMs": 2.852,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_missing_usage_and_format_retry_are_not_estimated_or_double_counted",
+    "traceId": "82f7917f268546a39144dce7cdaf4f20",
+    "sessionId": "11bfa869-b59b-433c-a2c1-252f65b134ac",
+    "spans": [
+      {
+        "spanId": "fc70a23342d24c55b27a47948231472b",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995476211,
+        "endedAt": 1794995476602,
+        "durationMs": 390.9976,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "03cd7913a72544b7b99af4c45a530a76",
+        "parentSpanId": "fc70a23342d24c55b27a47948231472b",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995476219,
+        "endedAt": 1794995476602,
+        "durationMs": 381.6415,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "8fe9debbd93d45e6bbe3272e37cd4801",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995476222,
+        "endedAt": 1794995476232,
+        "durationMs": 9.7096,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "404079168a22487483c0be023d47c830",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995476247,
+        "endedAt": 1794995476569,
+        "durationMs": 321.1248,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "3d12a1c148d54d43adc8b50395c526c8",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476573,
+        "durationMs": 0.0745,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "e61396e3207f49d0b4640783b7093db4",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476594,
+        "durationMs": 20.746,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "parentSpanId": "e61396e3207f49d0b4640783b7093db4",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476594,
+        "durationMs": 20.7087,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "bd45361d58d83393adf99fc7e54ab1b62d9a1931c1aef89ba70366947518fa50"
+        }
+      },
+      {
+        "spanId": "c141c95964c24b218c5f689dbdb705a7",
+        "parentSpanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995476573,
+        "endedAt": 1794995476579,
+        "durationMs": 5.5485,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "bd45361d58d83393adf99fc7e54ab1b62d9a1931c1aef89ba70366947518fa50",
+          "parentRunId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "12fe7212f515444a92c4c2812efd74ac",
+        "parentSpanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995476579,
+        "endedAt": 1794995476590,
+        "durationMs": 10.8099,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "15d0ac5bfa944bf1880f778b1698c3b3",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995476589,
+        "endedAt": 1794995476589,
+        "durationMs": 0.4247,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 8,
+            "completion_tokens": 1,
+            "total_tokens": 9,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "f3dd181e8739463185504e7281fcef2b",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995476589,
+        "endedAt": 1794995476589,
+        "durationMs": 0.0376,
+        "status": "failed",
+        "error": {
+          "type": "JSONDecodeError",
+          "statusCode": null,
+          "reason": "invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "07ab85f0df1e44c6a9eccc5881d8ba9e",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995476590,
+        "endedAt": 1794995476590,
+        "durationMs": 0.3337,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "status": "unknown"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "ab68a12139f446ffbbcc86f02119bbbf",
+        "parentSpanId": "12fe7212f515444a92c4c2812efd74ac",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995476590,
+        "endedAt": 1794995476590,
+        "durationMs": 0.0481,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "5bc43b8a51314de48e274a17016836bc",
+        "parentSpanId": "e00c3aee3d22473e9626d268ae4895eb",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995476590,
+        "endedAt": 1794995476594,
+        "durationMs": 3.4839,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "bd45361d58d83393adf99fc7e54ab1b62d9a1931c1aef89ba70366947518fa50",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "2969e25bf28b4fbcb36efed74934b599",
+        "parentSpanId": "03cd7913a72544b7b99af4c45a530a76",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995476595,
+        "endedAt": 1794995476599,
+        "durationMs": 2.852,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "80f20a35af78a9bce81b309df87403f8327cc3de0ebbc3c47b9eb24b5040c840",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "traceId": "82d2cd5543694ac78c22698fa197104a",
+    "sessionId": "f29b5e1b-2ac3-48fb-8c52-8182eb7be5bd",
+    "spans": [
+      {
+        "spanId": "32b1474663eb40b088f8df7de70fe47f",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995476850,
+        "endedAt": 1794995477227,
+        "durationMs": 376.2748,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "115a24858d3840359f9671298e3b1a14",
+        "parentSpanId": "32b1474663eb40b088f8df7de70fe47f",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995476856,
+        "endedAt": 1794995477226,
+        "durationMs": 369.6502,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "413e1d2cd6da4784b431b0072484100e",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995476858,
+        "endedAt": 1794995476864,
+        "durationMs": 6.0888,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "9d73c513bfd44fa6ad2700c7c654fa6c",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995476874,
+        "endedAt": 1794995477190,
+        "durationMs": 317.039,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "a4e0dcdb4f324019822dce5819011d25",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477195,
+        "durationMs": 0.0819,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "146d281d62fe41eaa23ecc9135063674",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477216,
+        "durationMs": 20.251,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "parentSpanId": "146d281d62fe41eaa23ecc9135063674",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477216,
+        "durationMs": 20.2146,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "9701e5928e7b9dd84508d23a764810fd3084c61fbea6f2aea838295f3649d168"
+        }
+      },
+      {
+        "spanId": "f73146549ed3451f98ee32c0484669b3",
+        "parentSpanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477200,
+        "durationMs": 5.231,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "9701e5928e7b9dd84508d23a764810fd3084c61fbea6f2aea838295f3649d168",
+          "parentRunId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "4bc4295d29004d8ba58248e8e95bbeb4",
+        "parentSpanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995477201,
+        "endedAt": 1794995477211,
+        "durationMs": 10.4287,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "863c112fc7f44236b9e32cfe7bf56bc7",
+        "parentSpanId": "4bc4295d29004d8ba58248e8e95bbeb4",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995477210,
+        "endedAt": 1794995477210,
+        "durationMs": 0.4849,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "e2dac1cd7e6a49b3b77c265be60b1c6c",
+        "parentSpanId": "4bc4295d29004d8ba58248e8e95bbeb4",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995477211,
+        "endedAt": 1794995477211,
+        "durationMs": 0.0639,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "ae1a2ae2635f42349804f3eb0d535d94",
+        "parentSpanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995477211,
+        "endedAt": 1794995477215,
+        "durationMs": 3.6725,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "9701e5928e7b9dd84508d23a764810fd3084c61fbea6f2aea838295f3649d168",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "7d1d742049494f298be478f1397dbf80",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995477217,
+        "endedAt": 1794995477222,
+        "durationMs": 5.3877,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+    "traceId": "82d2cd5543694ac78c22698fa197104a",
+    "sessionId": "f29b5e1b-2ac3-48fb-8c52-8182eb7be5bd",
+    "spans": [
+      {
+        "spanId": "32b1474663eb40b088f8df7de70fe47f",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995476850,
+        "endedAt": 1794995477227,
+        "durationMs": 376.2748,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "115a24858d3840359f9671298e3b1a14",
+        "parentSpanId": "32b1474663eb40b088f8df7de70fe47f",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995476856,
+        "endedAt": 1794995477226,
+        "durationMs": 369.6502,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "413e1d2cd6da4784b431b0072484100e",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995476858,
+        "endedAt": 1794995476864,
+        "durationMs": 6.0888,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "9d73c513bfd44fa6ad2700c7c654fa6c",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995476874,
+        "endedAt": 1794995477190,
+        "durationMs": 317.039,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "a4e0dcdb4f324019822dce5819011d25",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477195,
+        "durationMs": 0.0819,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "146d281d62fe41eaa23ecc9135063674",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477216,
+        "durationMs": 20.251,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "parentSpanId": "146d281d62fe41eaa23ecc9135063674",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477216,
+        "durationMs": 20.2146,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "9701e5928e7b9dd84508d23a764810fd3084c61fbea6f2aea838295f3649d168"
+        }
+      },
+      {
+        "spanId": "f73146549ed3451f98ee32c0484669b3",
+        "parentSpanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995477195,
+        "endedAt": 1794995477200,
+        "durationMs": 5.231,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "9701e5928e7b9dd84508d23a764810fd3084c61fbea6f2aea838295f3649d168",
+          "parentRunId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "4bc4295d29004d8ba58248e8e95bbeb4",
+        "parentSpanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995477201,
+        "endedAt": 1794995477211,
+        "durationMs": 10.4287,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "863c112fc7f44236b9e32cfe7bf56bc7",
+        "parentSpanId": "4bc4295d29004d8ba58248e8e95bbeb4",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995477210,
+        "endedAt": 1794995477210,
+        "durationMs": 0.4849,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 101,
+            "completion_tokens": 17,
+            "total_tokens": 118,
+            "status": "known"
+          },
+          "stream": false,
+          "upstreamStatus": 200,
+          "providerModel": null
+        }
+      },
+      {
+        "spanId": "e2dac1cd7e6a49b3b77c265be60b1c6c",
+        "parentSpanId": "4bc4295d29004d8ba58248e8e95bbeb4",
+        "name": "model.validate",
+        "agentRole": "teacher",
+        "startedAt": 1794995477211,
+        "endedAt": 1794995477211,
+        "durationMs": 0.0639,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher"
+        }
+      },
+      {
+        "spanId": "ae1a2ae2635f42349804f3eb0d535d94",
+        "parentSpanId": "6d3b7461d2674ff4be4dafa71d1fc71c",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995477211,
+        "endedAt": 1794995477215,
+        "durationMs": 3.6725,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "9701e5928e7b9dd84508d23a764810fd3084c61fbea6f2aea838295f3649d168",
+          "savedStatus": "succeeded"
+        }
+      },
+      {
+        "spanId": "7d1d742049494f298be478f1397dbf80",
+        "parentSpanId": "115a24858d3840359f9671298e3b1a14",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995477217,
+        "endedAt": 1794995477222,
+        "durationMs": 5.3877,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "savedStatus": "succeeded"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "traceId": "492912dc170449d08d61fc83d40b9c0f",
+    "sessionId": "f29b5e1b-2ac3-48fb-8c52-8182eb7be5bd",
+    "spans": [
+      {
+        "spanId": "aff703a26c624b9aa3e2f3158d759cc8",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995477234,
+        "endedAt": 1794995477242,
+        "durationMs": 8.7128,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "1aa4f291a50c4e24b677c64adc360023",
+        "parentSpanId": "aff703a26c624b9aa3e2f3158d759cc8",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995477235,
+        "endedAt": 1794995477241,
+        "durationMs": 6.5238,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "cacheHit": true
+        }
+      },
+      {
+        "spanId": "66b8f02cfc594238854258859a1b3848",
+        "parentSpanId": "1aa4f291a50c4e24b677c64adc360023",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995477238,
+        "endedAt": 1794995477241,
+        "durationMs": 3.8892,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash",
+          "cacheHit": true,
+          "reusedTraceIds": [
+            "82d2cd5543694ac78c22698fa197104a"
+          ]
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+    "traceId": "492912dc170449d08d61fc83d40b9c0f",
+    "sessionId": "f29b5e1b-2ac3-48fb-8c52-8182eb7be5bd",
+    "spans": [
+      {
+        "spanId": "aff703a26c624b9aa3e2f3158d759cc8",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995477234,
+        "endedAt": 1794995477242,
+        "durationMs": 8.7128,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "1aa4f291a50c4e24b677c64adc360023",
+        "parentSpanId": "aff703a26c624b9aa3e2f3158d759cc8",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995477235,
+        "endedAt": 1794995477241,
+        "durationMs": 6.5238,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "cacheHit": true
+        }
+      },
+      {
+        "spanId": "66b8f02cfc594238854258859a1b3848",
+        "parentSpanId": "1aa4f291a50c4e24b677c64adc360023",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995477238,
+        "endedAt": 1794995477241,
+        "durationMs": 3.8892,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "c2dfdcb0e46216199ce65479efa5ca2a740bff6a135f89b96d8eb5d73ad41f17",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash",
+          "cacheHit": true,
+          "reusedTraceIds": [
+            "82d2cd5543694ac78c22698fa197104a"
+          ]
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "traceId": "c5d0c846cdd74d86acd0e1c09ca28553",
+    "sessionId": "97dfb36b-10d9-4362-8405-602b9e6c897f",
+    "spans": [
+      {
+        "spanId": "17e749e0f6474d67b907ae92ad950a45",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995477474,
+        "endedAt": 1794995477853,
+        "durationMs": 379.502,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 504
+        }
+      },
+      {
+        "spanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "parentSpanId": "17e749e0f6474d67b907ae92ad950a45",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995477479,
+        "endedAt": 1794995477853,
+        "durationMs": 373.5525,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "36ec03778545476396e2691c1fa46151",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995477481,
+        "endedAt": 1794995477487,
+        "durationMs": 6.096,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "e9187639ee9640e5b277de350a633b42",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995477496,
+        "endedAt": 1794995477815,
+        "durationMs": 318.9507,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "cd39d5e635a54132b47f5c580c3b0199",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995477818,
+        "endedAt": 1794995477818,
+        "durationMs": 0.0735,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "9b491bd5168c473ba92e30e54983d378",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995477819,
+        "endedAt": 1794995477846,
+        "durationMs": 27.3302,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "aa3542250551412794cea3e1569942b5",
+        "parentSpanId": "9b491bd5168c473ba92e30e54983d378",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995477819,
+        "endedAt": 1794995477846,
+        "durationMs": 27.289,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "8d80eaaba37d12206e9a2e123d3af9a8680a858d70215e81d38c521e99419a87"
+        }
+      },
+      {
+        "spanId": "abf4690db7db4b0eb4f115447d8c15c3",
+        "parentSpanId": "aa3542250551412794cea3e1569942b5",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995477819,
+        "endedAt": 1794995477825,
+        "durationMs": 5.4308,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "8d80eaaba37d12206e9a2e123d3af9a8680a858d70215e81d38c521e99419a87",
+          "parentRunId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "6f617b9cd4fb49dd938c440c8098e0a5",
+        "parentSpanId": "aa3542250551412794cea3e1569942b5",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995477825,
+        "endedAt": 1794995477841,
+        "durationMs": 16.5526,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "e7753cd65e5547428bdc2f9e4ad55fd4",
+        "parentSpanId": "6f617b9cd4fb49dd938c440c8098e0a5",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995477841,
+        "endedAt": 1794995477841,
+        "durationMs": 0.4035,
+        "status": "failed",
+        "error": {
+          "type": "ReadTimeout",
+          "statusCode": null,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "status": "unknown"
+          },
+          "stream": false
+        }
+      },
+      {
+        "spanId": "bbd9849ba62648b4bb79dd4178124758",
+        "parentSpanId": "aa3542250551412794cea3e1569942b5",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995477841,
+        "endedAt": 1794995477846,
+        "durationMs": 4.1571,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "8d80eaaba37d12206e9a2e123d3af9a8680a858d70215e81d38c521e99419a87",
+          "savedStatus": "failed"
+        }
+      },
+      {
+        "spanId": "98c8719b1b1a479aa800c38d7dd8c2b6",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995477847,
+        "endedAt": 1794995477850,
+        "durationMs": 2.9181,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "savedStatus": "failed"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_network_timeout_records_cause_without_exception_string",
+    "traceId": "c5d0c846cdd74d86acd0e1c09ca28553",
+    "sessionId": "97dfb36b-10d9-4362-8405-602b9e6c897f",
+    "spans": [
+      {
+        "spanId": "17e749e0f6474d67b907ae92ad950a45",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995477474,
+        "endedAt": 1794995477853,
+        "durationMs": 379.502,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "path": "/api/chat",
+          "method": "POST",
+          "httpStatus": 504
+        }
+      },
+      {
+        "spanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "parentSpanId": "17e749e0f6474d67b907ae92ad950a45",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995477479,
+        "endedAt": 1794995477853,
+        "durationMs": 373.5525,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "36ec03778545476396e2691c1fa46151",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995477481,
+        "endedAt": 1794995477487,
+        "durationMs": 6.096,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "e9187639ee9640e5b277de350a633b42",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995477496,
+        "endedAt": 1794995477815,
+        "durationMs": 318.9507,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "cd39d5e635a54132b47f5c580c3b0199",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995477818,
+        "endedAt": 1794995477818,
+        "durationMs": 0.0735,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "9b491bd5168c473ba92e30e54983d378",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995477819,
+        "endedAt": 1794995477846,
+        "durationMs": 27.3302,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "aa3542250551412794cea3e1569942b5",
+        "parentSpanId": "9b491bd5168c473ba92e30e54983d378",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995477819,
+        "endedAt": 1794995477846,
+        "durationMs": 27.289,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "8d80eaaba37d12206e9a2e123d3af9a8680a858d70215e81d38c521e99419a87"
+        }
+      },
+      {
+        "spanId": "abf4690db7db4b0eb4f115447d8c15c3",
+        "parentSpanId": "aa3542250551412794cea3e1569942b5",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995477819,
+        "endedAt": 1794995477825,
+        "durationMs": 5.4308,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "8d80eaaba37d12206e9a2e123d3af9a8680a858d70215e81d38c521e99419a87",
+          "parentRunId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "6f617b9cd4fb49dd938c440c8098e0a5",
+        "parentSpanId": "aa3542250551412794cea3e1569942b5",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995477825,
+        "endedAt": 1794995477841,
+        "durationMs": 16.5526,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 504,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "e7753cd65e5547428bdc2f9e4ad55fd4",
+        "parentSpanId": "6f617b9cd4fb49dd938c440c8098e0a5",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995477841,
+        "endedAt": 1794995477841,
+        "durationMs": 0.4035,
+        "status": "failed",
+        "error": {
+          "type": "ReadTimeout",
+          "statusCode": null,
+          "reason": "timeout"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "total_tokens": null,
+            "status": "unknown"
+          },
+          "stream": false
+        }
+      },
+      {
+        "spanId": "bbd9849ba62648b4bb79dd4178124758",
+        "parentSpanId": "aa3542250551412794cea3e1569942b5",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995477841,
+        "endedAt": 1794995477846,
+        "durationMs": 4.1571,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "8d80eaaba37d12206e9a2e123d3af9a8680a858d70215e81d38c521e99419a87",
+          "savedStatus": "failed"
+        }
+      },
+      {
+        "spanId": "98c8719b1b1a479aa800c38d7dd8c2b6",
+        "parentSpanId": "192e45b5b0c64742a20e2ac5b09e11fb",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995477847,
+        "endedAt": 1794995477850,
+        "durationMs": 2.9181,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3770c99e77d7665c8384f34b9bbf3abf2d026128b1fa8349212516feb073ec2b",
+          "savedStatus": "failed"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "traceId": "43735f27af9a4111acda34e2773165b5",
+    "sessionId": "bf788eab-614d-4f46-97ce-5863ae3ee1b5",
+    "spans": [
+      {
+        "spanId": "a4a276daddd1482c80d9ac7dc4ea86dc",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995478086,
+        "endedAt": 1794995478676,
+        "durationMs": 590.0565,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "path": "/api/chat/stream",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "parentSpanId": "a4a276daddd1482c80d9ac7dc4ea86dc",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995478092,
+        "endedAt": 1794995478675,
+        "durationMs": 582.7079,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "c6798bd4d16e463584652a715c7c4790",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995478095,
+        "endedAt": 1794995478101,
+        "durationMs": 6.3385,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "90871c81f7014dde94cbd9522bab12d9",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995478114,
+        "endedAt": 1794995478578,
+        "durationMs": 464.1199,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "2ea97edd92b3488abbf064e6dcb2d2de",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995478581,
+        "endedAt": 1794995478581,
+        "durationMs": 0.0698,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "14846f32e32e46adb472f886590ab7d7",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995478581,
+        "endedAt": 1794995478667,
+        "durationMs": 85.2157,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "941875e233294e048040f61007cc87ae",
+        "parentSpanId": "14846f32e32e46adb472f886590ab7d7",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995478582,
+        "endedAt": 1794995478667,
+        "durationMs": 85.1767,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "2076ffa152e7ad821058d306261d69b8ef6a387208cf619d50bcee82f7220457"
+        }
+      },
+      {
+        "spanId": "53272e7b584c46ca8fb27b6947e7c3f2",
+        "parentSpanId": "941875e233294e048040f61007cc87ae",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995478582,
+        "endedAt": 1794995478650,
+        "durationMs": 68.187,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "2076ffa152e7ad821058d306261d69b8ef6a387208cf619d50bcee82f7220457",
+          "parentRunId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "d73074d59ff14e86ad4021c91645b242",
+        "parentSpanId": "941875e233294e048040f61007cc87ae",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995478651,
+        "endedAt": 1794995478663,
+        "durationMs": 11.8324,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "230332d9a6fc48c1b7d212bd0f58b594",
+        "parentSpanId": "d73074d59ff14e86ad4021c91645b242",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995478662,
+        "endedAt": 1794995478663,
+        "durationMs": 0.6568,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 9,
+            "completion_tokens": 2,
+            "total_tokens": 11,
+            "status": "known"
+          },
+          "stream": true,
+          "upstreamStatus": 200
+        }
+      },
+      {
+        "spanId": "2f419bfcc38e473e80f583962c1f9c07",
+        "parentSpanId": "941875e233294e048040f61007cc87ae",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995478663,
+        "endedAt": 1794995478667,
+        "durationMs": 4.1068,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "2076ffa152e7ad821058d306261d69b8ef6a387208cf619d50bcee82f7220457",
+          "savedStatus": "failed"
+        }
+      },
+      {
+        "spanId": "8b8e6804311a4132945c1347bc8bd183",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995478667,
+        "endedAt": 1794995478671,
+        "durationMs": 3.5277,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "savedStatus": "failed"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  },
+  {
+    "test": "backend/test_agent_trace.py::test_partial_stream_usage_is_preserved_when_stream_is_incomplete",
+    "traceId": "43735f27af9a4111acda34e2773165b5",
+    "sessionId": "bf788eab-614d-4f46-97ce-5863ae3ee1b5",
+    "spans": [
+      {
+        "spanId": "a4a276daddd1482c80d9ac7dc4ea86dc",
+        "parentSpanId": null,
+        "name": "http.request",
+        "agentRole": "main",
+        "startedAt": 1794995478086,
+        "endedAt": 1794995478676,
+        "durationMs": 590.0565,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "path": "/api/chat/stream",
+          "method": "POST",
+          "httpStatus": 200
+        }
+      },
+      {
+        "spanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "parentSpanId": "a4a276daddd1482c80d9ac7dc4ea86dc",
+        "name": "agent.request",
+        "agentRole": "main",
+        "startedAt": 1794995478092,
+        "endedAt": 1794995478675,
+        "durationMs": 582.7079,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "cacheHit": false
+        }
+      },
+      {
+        "spanId": "c6798bd4d16e463584652a715c7c4790",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "save.agent_run.start",
+        "agentRole": "main",
+        "startedAt": 1794995478095,
+        "endedAt": 1794995478101,
+        "durationMs": 6.3385,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "parentRunId": null,
+          "role": "main",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "90871c81f7014dde94cbd9522bab12d9",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "context.assemble",
+        "agentRole": "main",
+        "startedAt": 1794995478114,
+        "endedAt": 1794995478578,
+        "durationMs": 464.1199,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "memory": {
+            "budgetTokens": 24000,
+            "tokenCounting": "utf8-byte-upper-bound",
+            "budgetChars": 24000,
+            "recentLimit": 2,
+            "recentStorage": "mysql-fallback",
+            "summaryThrough": -1,
+            "recentFrom": 0,
+            "summaryStatus": "not-needed",
+            "omittedUncovered": 0,
+            "truncatedMessageOrdinals": []
+          }
+        }
+      },
+      {
+        "spanId": "2ea97edd92b3488abbf064e6dcb2d2de",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "main.route",
+        "agentRole": "main",
+        "startedAt": 1794995478581,
+        "endedAt": 1794995478581,
+        "durationMs": 0.0698,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "selectedRole": "teacher",
+          "route": "teaching",
+          "forecastBeforeRole": null
+        }
+      },
+      {
+        "spanId": "14846f32e32e46adb472f886590ab7d7",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "agent.dispatch",
+        "agentRole": "main",
+        "startedAt": 1794995478581,
+        "endedAt": 1794995478667,
+        "durationMs": 85.2157,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "main"
+        }
+      },
+      {
+        "spanId": "941875e233294e048040f61007cc87ae",
+        "parentSpanId": "14846f32e32e46adb472f886590ab7d7",
+        "name": "call_agent",
+        "agentRole": "teacher",
+        "startedAt": 1794995478582,
+        "endedAt": 1794995478667,
+        "durationMs": 85.1767,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "taskType": "teacher",
+          "runId": "2076ffa152e7ad821058d306261d69b8ef6a387208cf619d50bcee82f7220457"
+        }
+      },
+      {
+        "spanId": "53272e7b584c46ca8fb27b6947e7c3f2",
+        "parentSpanId": "941875e233294e048040f61007cc87ae",
+        "name": "save.agent_run.start",
+        "agentRole": "teacher",
+        "startedAt": 1794995478582,
+        "endedAt": 1794995478650,
+        "durationMs": 68.187,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "2076ffa152e7ad821058d306261d69b8ef6a387208cf619d50bcee82f7220457",
+          "parentRunId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "role": "teacher",
+          "model": "deepseek-flash"
+        }
+      },
+      {
+        "spanId": "d73074d59ff14e86ad4021c91645b242",
+        "parentSpanId": "941875e233294e048040f61007cc87ae",
+        "name": "model.complete",
+        "agentRole": "teacher",
+        "startedAt": 1794995478651,
+        "endedAt": 1794995478663,
+        "durationMs": 11.8324,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "outputSchema": "ChatReply"
+        }
+      },
+      {
+        "spanId": "230332d9a6fc48c1b7d212bd0f58b594",
+        "parentSpanId": "d73074d59ff14e86ad4021c91645b242",
+        "name": "model.http",
+        "agentRole": "teacher",
+        "startedAt": 1794995478662,
+        "endedAt": 1794995478663,
+        "durationMs": 0.6568,
+        "status": "failed",
+        "error": {
+          "type": "HTTPException",
+          "statusCode": 502,
+          "reason": "upstream_or_invalid_response"
+        },
+        "attributes": {
+          "agentRole": "teacher",
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 9,
+            "completion_tokens": 2,
+            "total_tokens": 11,
+            "status": "known"
+          },
+          "stream": true,
+          "upstreamStatus": 200
+        }
+      },
+      {
+        "spanId": "2f419bfcc38e473e80f583962c1f9c07",
+        "parentSpanId": "941875e233294e048040f61007cc87ae",
+        "name": "save.agent_run.finish",
+        "agentRole": "teacher",
+        "startedAt": 1794995478663,
+        "endedAt": 1794995478667,
+        "durationMs": 4.1068,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "teacher",
+          "runId": "2076ffa152e7ad821058d306261d69b8ef6a387208cf619d50bcee82f7220457",
+          "savedStatus": "failed"
+        }
+      },
+      {
+        "spanId": "8b8e6804311a4132945c1347bc8bd183",
+        "parentSpanId": "d8f8f1bd90aa41f5b5d2063a21599015",
+        "name": "save.agent_run.finish",
+        "agentRole": "main",
+        "startedAt": 1794995478667,
+        "endedAt": 1794995478671,
+        "durationMs": 3.5277,
+        "status": "succeeded",
+        "error": null,
+        "attributes": {
+          "agentRole": "main",
+          "runId": "3226359713420319a0f5deefd555aeb7f948ac5ef9376da512d53dc2c1add578",
+          "savedStatus": "failed"
+        }
+      }
+    ],
+    "droppedSpans": 0
+  }
+]

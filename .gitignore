@@ -1,0 +1,38 @@
+node_modules/
+.pnpm-store/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+
+.env
+.env.local
+.env.*.local
+
+# Uploaded source files (private local data)
+data/imports/
+data/models/
+
+# Rebuildable private Chroma indexes
+data/chroma/
+data/test-runs/
+
+# Other environment variants (keep the public template)
+.env.*
+!.env.example
+
+# Private keys, local databases and their sidecar files
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm

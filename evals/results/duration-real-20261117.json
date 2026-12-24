@@ -1,0 +1,334 @@
+{
+  "scope": "Single learner, user-declared real arithmetic practice; persisted development data only",
+  "timing_basis": "foreground-including-wait-v2",
+  "algorithm": "llm-hybrid-quality-v3",
+  "method": "Same-task paired comparison of saved pre-retrieval initial interval and displayed personal interval; midpoint MAE",
+  "counts": {
+    "completion_records": 24,
+    "forecast_records": 17,
+    "eligible_current_basis": 12,
+    "paired_completed_tasks": 12,
+    "personal_tasks": 8,
+    "extra_forecasts_in_paired_sessions": 1,
+    "cold_start_tasks": 4,
+    "excluded": {
+      "old_basis_or_ineligible_completion": 12
+    }
+  },
+  "paired_personal_comparison": {
+    "initial": {
+      "n": 8,
+      "mae_minutes": 4.545252083333334,
+      "median_absolute_error_minutes": 4.747508333333333,
+      "coverage": 0,
+      "mean_interval_width_minutes": 5.0,
+      "mean_signed_error_minutes": 4.545252083333334
+    },
+    "personal": {
+      "n": 8,
+      "mae_minutes": 1.39471875,
+      "median_absolute_error_minutes": 0.8790083333333333,
+      "coverage": 0.5,
+      "mean_interval_width_minutes": 1.925,
+      "mean_signed_error_minutes": 1.3827520833333333
+    },
+    "mae_reduction_fraction": 0.6931482073097339,
+    "improved_tasks": 8
+  },
+  "all_displayed_forecasts": {
+    "n": 12,
+    "mae_minutes": 2.9503680555555554,
+    "median_absolute_error_minutes": 2.4158416666666667,
+    "coverage": 0.3333333333333333,
+    "mean_interval_width_minutes": 3.283333333333333,
+    "mean_signed_error_minutes": 2.9423902777777777
+  },
+  "cold_start_displayed": {
+    "n": 4,
+    "mae_minutes": 6.0616666666666665,
+    "median_absolute_error_minutes": 5.5916999999999994,
+    "coverage": 0,
+    "mean_interval_width_minutes": 6.0,
+    "mean_signed_error_minutes": 6.0616666666666665
+  },
+  "sensitivity_excluding_zero_timed_tasks": {
+    "initial": {
+      "n": 7,
+      "mae_minutes": 4.675135714285714,
+      "median_absolute_error_minutes": 4.786849999999999,
+      "coverage": 0,
+      "mean_interval_width_minutes": 5.142857142857143,
+      "mean_signed_error_minutes": 4.675135714285714
+    },
+    "personal": {
+      "n": 7,
+      "mae_minutes": 1.5388119047619047,
+      "median_absolute_error_minutes": 1.2868499999999998,
+      "coverage": 0.42857142857142855,
+      "mean_interval_width_minutes": 2.0714285714285716,
+      "mean_signed_error_minutes": 1.5251357142857143
+    },
+    "mae_reduction_fraction": 0.6708519284135882,
+    "improved_tasks": 7
+  },
+  "sensitivity_also_excluding_their_history_references": {
+    "initial": {
+      "n": 5,
+      "mae_minutes": 5.0005299999999995,
+      "median_absolute_error_minutes": 4.952,
+      "coverage": 0,
+      "mean_interval_width_minutes": 5.2,
+      "mean_signed_error_minutes": 5.0005299999999995
+    },
+    "personal": {
+      "n": 5,
+      "mae_minutes": 2.0505299999999997,
+      "median_absolute_error_minutes": 2.2081666666666666,
+      "coverage": 0.2,
+      "mean_interval_width_minutes": 2.5,
+      "mean_signed_error_minutes": 2.0505299999999997
+    },
+    "mae_reduction_fraction": 0.5899374666285374,
+    "improved_tasks": 5
+  },
+  "tasks": [
+    {
+      "alias": "task-01",
+      "completed_ms": 1794907088387,
+      "signature": "arithmetic-v1:add-subtract:20:20:complete-and-correct",
+      "basis": "model-initial",
+      "actual_minutes": 0.9170499999999997,
+      "initial": [
+        6.0,
+        15.0
+      ],
+      "forecast": [
+        6.0,
+        15.0
+      ],
+      "history_samples": 0,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-02",
+      "completed_ms": 1794907166641,
+      "signature": "arithmetic-v1:add-subtract:20:20:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.7131500000000002,
+      "initial": [
+        3.0,
+        8.0
+      ],
+      "forecast": [
+        1.0,
+        3.0
+      ],
+      "history_samples": 1,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-03",
+      "completed_ms": 1794907217234,
+      "signature": "arithmetic-v1:add-subtract:20:10:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.37648333333333334,
+      "initial": [
+        3.0,
+        8.0
+      ],
+      "forecast": [
+        1.5,
+        4.5
+      ],
+      "history_samples": 2,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-04",
+      "completed_ms": 1794907284889,
+      "signature": "arithmetic-v1:add-subtract:50:10:complete-and-correct",
+      "basis": "model-initial",
+      "actual_minutes": 0.4831166666666666,
+      "initial": [
+        3.0,
+        8.0
+      ],
+      "forecast": [
+        3.0,
+        8.0
+      ],
+      "history_samples": 0,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-05",
+      "completed_ms": 1794907977120,
+      "signature": "arithmetic-v2:multiply-divide:10:10:complete-and-correct",
+      "basis": "model-initial",
+      "actual_minutes": 0.5196833333333332,
+      "initial": [
+        2.0,
+        6.0
+      ],
+      "forecast": [
+        2.0,
+        6.0
+      ],
+      "history_samples": 0,
+      "has_zero_timed_attempts": true,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-06",
+      "completed_ms": 1794908248142,
+      "signature": "arithmetic-v2:multiply-divide:10:10:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.4788333333333333,
+      "initial": [
+        2.0,
+        8.0
+      ],
+      "forecast": [
+        0.4,
+        1.5
+      ],
+      "history_samples": 1,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": true,
+      "same_session_forecasts": 2
+    },
+    {
+      "alias": "task-07",
+      "completed_ms": 1794908486584,
+      "signature": "arithmetic-v2:multiply-divide:20:10:complete-and-correct",
+      "basis": "model-initial",
+      "actual_minutes": 0.8334833333333334,
+      "initial": [
+        4.0,
+        10.0
+      ],
+      "forecast": [
+        4.0,
+        10.0
+      ],
+      "history_samples": 0,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-08",
+      "completed_ms": 1794908626267,
+      "signature": "arithmetic-v2:multiply-divide:20:10:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.5479999999999999,
+      "initial": [
+        3.0,
+        8.0
+      ],
+      "forecast": [
+        0.5,
+        1.5
+      ],
+      "history_samples": 1,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-09",
+      "completed_ms": 1794910388316,
+      "signature": "arithmetic-v2:multiply-divide:20:20:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.7918333333333334,
+      "initial": [
+        3.0,
+        8.0
+      ],
+      "forecast": [
+        1.5,
+        4.5
+      ],
+      "history_samples": 2,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-10",
+      "completed_ms": 1794911434678,
+      "signature": "arithmetic-v1:add-subtract:20:10:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.3639333333333334,
+      "initial": [
+        2.0,
+        6.0
+      ],
+      "forecast": [
+        0.3,
+        1.2
+      ],
+      "history_samples": 3,
+      "has_zero_timed_attempts": true,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-11",
+      "completed_ms": 1794911512208,
+      "signature": "arithmetic-v1:add-subtract:50:6:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.5678833333333333,
+      "initial": [
+        3.0,
+        9.0
+      ],
+      "forecast": [
+        2.5,
+        6.0
+      ],
+      "history_samples": 1,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": false,
+      "same_session_forecasts": 1
+    },
+    {
+      "alias": "task-12",
+      "completed_ms": 1794911623163,
+      "signature": "arithmetic-v1:add-subtract:20:10:complete-and-correct",
+      "basis": "personal-history",
+      "actual_minutes": 0.7978666666666664,
+      "initial": [
+        2.0,
+        6.0
+      ],
+      "forecast": [
+        0.3,
+        1.2
+      ],
+      "history_samples": 4,
+      "has_zero_timed_attempts": false,
+      "references_have_zero_timed_attempts": true,
+      "same_session_forecasts": 1
+    }
+  ],
+  "limitations": [
+    "One learner and small sample; not a multi-user or general-course result.",
+    "Forecasts share saved algorithm/timing labels; per-request Git revisions were not persisted.",
+    "Initial proposal is before explicit history retrieval but may see profile/context; not a blinded no-history ablation.",
+    "User declared real usage; database cannot independently establish attention or outside assistance.",
+    "Zero-time answer groups are disclosed with sensitivity analyses, not silently removed.",
+    "No new model requests, replayed predictions, synthetic durations or test database samples."
+  ],
+  "captured_utc": "2026-11-17T10:39:12.538783+00:00",
+  "snapshot_sha256": "03a784cea5ce3a2e1ea157ab58236df93e2a03ea78e3c7268e265f44f1383ee3"
+}

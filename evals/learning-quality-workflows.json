@@ -1,0 +1,756 @@
+[
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_plan_teach_fail_remediate_reassess_advance_and_finish",
+    "expected": "plan teach fail remediate reassess advance and finish",
+    "id": "WF-01",
+    "metrics": [
+      "workflow",
+      "remediation",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_plan_teach_fail_remediate_reassess_advance_and_finish",
+    "expected_assertions": [
+      "first.agentRole == 'teacher' and first.learningFlow.phase == 'awaiting-answer'",
+      "first.check.topicId == first.learningFlow.steps[0].id",
+      "len(model.teacher_calls) == 1 and len(model.calls) == 2",
+      "failed.assessment.status == 'needs-review'",
+      "failed.learningFlow.current == 0 and failed.check.id != first.check.id",
+      "model.teacher_calls[-1].context['learningFlow']['feedback']['unmet']",
+      "failed.learningFlow.steps[0].status == 'active'",
+      "passed.learningFlow.current == 1 and passed.learningFlow.steps[0].status == 'passed'",
+      "passed.check.topicId == passed.learningFlow.steps[1].id",
+      "final.learningFlow.phase == 'completed' and final.check is None",
+      "final.reply.count('本次独立检查通过') == 1",
+      "all((step.status == 'passed' for step in final.learningFlow.steps))",
+      "len(model.teacher_calls) == 3"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_prerequisite_gap_replans_teaches_then_returns_to_original_course",
+    "expected": "prerequisite gap replans teaches then returns to original course",
+    "id": "WF-02",
+    "metrics": [
+      "workflow",
+      "remediation",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_prerequisite_gap_replans_teaches_then_returns_to_original_course",
+    "expected_assertions": [
+      "gap.assessment is None",
+      "gap.learningFlow.returnTo and gap.learningFlow.replans == 1",
+      "gap.learningFlow.steps[0].title == '变量'",
+      "gap.assessment.prerequisiteGap.prerequisite == '变量'",
+      "model.teacher_calls[-1].context['learningFlow']['isPrerequisiteCourse']",
+      "back.learningFlow.returnTo is None and back.learningFlow.steps[0].id == original",
+      "back.learningFlow.current == 0 and back.check.topicId == original",
+      "back.learningFlow.steps[0].status == 'active'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_unsubstantiated_gap_cannot_trigger_replanning[\\u4e0d\\u5b58\\u5728\\u7684\\u524d\\u7f6e\\u77e5\\u8bc6-\\u6bd4\\u8f83]",
+    "expected": "unsubstantiated gap cannot trigger replanning",
+    "id": "WF-03",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_unsubstantiated_gap_cannot_trigger_replanning",
+    "expected_assertions": [
+      "result.assessment.prerequisiteGap is None",
+      "result.learningFlow.replans == 0 and result.learningFlow.returnTo is None",
+      "len([schema for _, schema in model.calls if schema is PlanReply]) == 1"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_unsubstantiated_gap_cannot_trigger_replanning[\\u53d8\\u91cf-\\u4f2a\\u9020\\u7b54\\u6848\\u539f\\u8bdd]",
+    "expected": "unsubstantiated gap cannot trigger replanning",
+    "id": "WF-04",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_unsubstantiated_gap_cannot_trigger_replanning",
+    "expected_assertions": [
+      "result.assessment.prerequisiteGap is None",
+      "result.learningFlow.replans == 0 and result.learningFlow.returnTo is None",
+      "len([schema for _, schema in model.calls if schema is PlanReply]) == 1"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_pause_refresh_resume_preserves_unanswered_question_and_does_not_grade",
+    "expected": "pause refresh resume preserves unanswered question and does not grade",
+    "id": "WF-05",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_pause_refresh_resume_preserves_unanswered_question_and_does_not_grade",
+    "expected_assertions": [
+      "paused.learningFlow.phase == 'paused' and paused.control == 'pause'",
+      "paused.learningFlow.pendingCheck.id == first.check.id",
+      "restored['learningFlow']['phase'] == 'paused' and restored['pendingCheck']['id'] == first.check.id",
+      "resumed.check.id == first.check.id and resumed.learningFlow.phase == 'awaiting-answer'",
+      "(len(model.calls), len(model.teacher_calls)) == before",
+      "graded.assessment.status == 'passed' and graded.learningFlow.current == 1"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_hints_require_fresh_independent_check_and_skip_is_not_passed",
+    "expected": "hints require fresh independent check and skip is not passed",
+    "id": "WF-06",
+    "metrics": [
+      "workflow",
+      "remediation",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_hints_require_fresh_independent_check_and_skip_is_not_passed",
+    "expected_assertions": [
+      "hinted.check.id == first.check.id and hinted.check.hinted",
+      "prompted.assessment.status == 'prompted' and prompted.learningFlow.current == 0",
+      "prompted.check.id != hinted.check.id and (not prompted.check.hinted)",
+      "skipped.learningFlow.current == 1 and skipped.learningFlow.steps[0].status == 'skipped'",
+      "final.learningFlow.phase == 'completed' and '仍待验证' in final.reply"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_failure_after_grading_retries_teaching_without_regrading",
+    "expected": "failure after grading retries teaching without regrading",
+    "id": "WF-07",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_failure_after_grading_retries_teaching_without_regrading",
+    "expected_assertions": [
+      "state['current'] == 1 and state['phase'] == 'teaching'",
+      "result.learningFlow.current == 1 and result.check",
+      "len([schema for _, schema in model.calls if schema is Evaluation]) == count",
+      "result.assessment.checkId == first.check.id",
+      "again.model_dump() == result.model_dump()"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_workflow_lease_ownership_and_client_archive_cannot_replace_checkpoint",
+    "expected": "workflow lease ownership and client archive cannot replace checkpoint",
+    "id": "WF-08",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_workflow_lease_ownership_and_client_archive_cannot_replace_checkpoint",
+    "expected_assertions": [
+      "error.value.status_code == 409",
+      "store.read()['notebook']['current']['learningFlow']['phase'] == 'awaiting-answer'"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)",
+      "pytest.raises(HTTPException)",
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_mismatched_rubric_stops_before_saving_question_and_can_resume",
+    "expected": "mismatched rubric stops before saving question and can resume",
+    "id": "WF-09",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_mismatched_rubric_stops_before_saving_question_and_can_resume",
+    "expected_assertions": [
+      "result.learningFlow.phase == 'awaiting-answer' and result.check",
+      "db.execute(sa.select(sa.func.count()).select_from(t.agent_checks).where(t.agent_checks.c.conversation_id == current['id'])).scalar_one() == 0"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException, match='评分标准')"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_step_requires_all_criteria_not_only_eighty_percent",
+    "expected": "step requires all criteria not only eighty percent",
+    "id": "WF-10",
+    "metrics": [
+      "workflow",
+      "remediation",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_step_requires_all_criteria_not_only_eighty_percent",
+    "expected_assertions": [
+      "partial.assessment.coverage == 0.8 and partial.assessment.status == 'needs-review'",
+      "partial.learningFlow.current == 0 and partial.learningFlow.steps[0].status == 'active'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_long_source_selection_does_not_change_saved_question_fingerprint",
+    "expected": "long source selection does not change saved question fingerprint",
+    "id": "WF-11",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_long_source_selection_does_not_change_saved_question_fingerprint",
+    "expected_assertions": [
+      "result.assessment.status == 'passed' and result.learningFlow.current == 1"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException, match='资料或仓库已改变')"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_lost_response_replays_new_question_without_regrading_previous_answer",
+    "expected": "lost response replays new question without regrading previous answer",
+    "id": "WF-12",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_lost_response_replays_new_question_without_regrading_previous_answer",
+    "expected_assertions": [
+      "result.learningFlow.current == 1 and result.check.id != first.check.id",
+      "(len(model.calls), len(model.teacher_calls)) == count",
+      "result.assessment.checkId == first.check.id"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_full_latest_answer_survives_context_budgets_and_cancellation_resumes_checkpoint",
+    "expected": "full latest answer survives context budgets and cancellation resumes checkpoint",
+    "id": "WF-13",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_full_latest_answer_survives_context_budgets_and_cancellation_resumes_checkpoint",
+    "expected_assertions": [
+      "len(evaluated) == 1 and model.answer_quote in evaluated[0][-1]['content']",
+      "result.assessment.coverage == 1 and result.learningFlow.current == 1",
+      "len([schema for _, schema in model.calls if schema is Evaluation]) == 1"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(asyncio.CancelledError)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_http_sse_runs_planning_teaching_and_failed_assessment_handoff",
+    "expected": "http sse runs planning teaching and failed assessment handoff",
+    "id": "WF-14",
+    "metrics": [
+      "workflow",
+      "remediation",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_http_sse_runs_planning_teaching_and_failed_assessment_handoff",
+    "expected_assertions": [
+      "len(calls) == 5",
+      "body.get('stream')",
+      "len(frames) == 1",
+      "'checkDraft' not in data",
+      "set(data['check']) == {'id', 'topicId', 'question', 'hinted'}",
+      "first['learningFlow']['phase'] == 'awaiting-answer'",
+      "second['assessment']['status'] == 'needs-review' and second['agentRole'] == 'teacher'",
+      "second['check']['id'] != first['check']['id']",
+      "not body.get('stream') and 'tools' not in body",
+      "context['learningFlow']['step']['criteria'] == ['解释比较']"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_mcp_progress_reads_authoritative_checkpoint_before_browser_save",
+    "expected": "mcp progress reads authoritative checkpoint before browser save",
+    "id": "WF-15",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_mcp_progress_reads_authoritative_checkpoint_before_browser_save",
+    "expected_assertions": [
+      "progress['learningFlow']['phase'] == 'awaiting-answer'",
+      "progress['topics'][0]['local_id'] == first.learningFlow.steps[0].id",
+      "progress['learningFlow']['current'] == 1 and progress['topics'][0]['status'] == 'verified'",
+      "progress['topics'][1]['local_id'] == result.check.topicId"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_existing_learning_task_starts_the_loop_without_requiring_a_new_dialog",
+    "expected": "existing learning task starts the loop without requiring a new dialog",
+    "id": "WF-16",
+    "metrics": [
+      "workflow",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_existing_learning_task_starts_the_loop_without_requiring_a_new_dialog",
+    "expected_assertions": [
+      "result.learningFlow.phase == 'awaiting-answer' and result.check",
+      "any((schema is PlanReply for _, schema in model.calls))"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_teacher_retries_mismatched_rubric_without_overwriting_it",
+    "expected": "teacher retries mismatched rubric without overwriting it",
+    "id": "WF-17",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_teacher_retries_mismatched_rubric_without_overwriting_it",
+    "expected_assertions": [
+      "len(calls) == 2 and '逐字逐项复制' in calls[1].messages[-1].content",
+      "result.check and result.learningFlow.phase == 'awaiting-answer'",
+      "row['criteria'] == ['解释比较']"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_resume_recovers_saved_answer_after_evaluation_worker_crash",
+    "expected": "resume recovers saved answer after evaluation worker crash",
+    "id": "WF-18",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_resume_recovers_saved_answer_after_evaluation_worker_crash",
+    "expected_assertions": [
+      "result.assessment.status == 'passed' and result.learningFlow.current == 1",
+      "result.recoveredAnswer == '比较'",
+      "len(calls) == 1 and '比较' in calls[0][-1]['content']",
+      "row['answer'] == '比较' and row['status'] == 'completed'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_resume_reuses_completed_assessment_after_checkpoint_failure",
+    "expected": "resume reuses completed assessment after checkpoint failure",
+    "id": "WF-19",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_resume_reuses_completed_assessment_after_checkpoint_failure",
+    "expected_assertions": [
+      "resumed.assessment.checkId == first.check.id and resumed.learningFlow.current == 1",
+      "resumed.recoveredAnswer == '比较'",
+      "len([schema for _, schema in model.calls if schema is Evaluation]) == count",
+      "db.execute(sa.select(sa.func.count()).select_from(t.learning_records).where(t.learning_records.c.check_id == first.check.id)).scalar_one() == 1"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_workflow.py::test_resume_does_not_steal_an_active_evaluation_lease",
+    "expected": "resume does not steal an active evaluation lease",
+    "id": "WF-20",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_workflow.py::test_resume_does_not_steal_an_active_evaluation_lease",
+    "expected_assertions": [
+      "row['lease_token'] == token and row['answer'] == '比较'"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException, match='正在评估')"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_supervisor_teacher_and_assessor_have_isolated_inputs_and_durable_results",
+    "expected": "supervisor teacher and assessor have isolated inputs and durable results",
+    "id": "WF-21",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_supervisor_teacher_and_assessor_have_isolated_inputs_and_durable_results",
+    "expected_assertions": [
+      "first.agentRole == 'teacher' and first.observation is None and first.check.id",
+      "'criteria' not in first.model_dump()['check'] and 'checkDraft' not in first.model_dump()",
+      "second.agentRole == 'assessor' and second.assessment.status == 'passed'",
+      "model.calls[-1][1] is Evaluation and len(model.calls[-1][0]) == 2",
+      "'teacher' not in model.calls[-1][0][1]['content']",
+      "run(service, model, second_body).assessment == second.assessment",
+      "len(model.calls) == count",
+      "roles == {'main', 'teacher', 'assessor'}",
+      "row['answer'] == '需要比较条件' and row['criteria'] == ['解释比较含义'] and (row['status'] == 'completed')"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_planner_gets_no_tools_and_returns_steps_without_overwriting_existing_task",
+    "expected": "planner gets no tools and returns steps without overwriting existing task",
+    "id": "WF-22",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_planner_gets_no_tools_and_returns_steps_without_overwriting_existing_task",
+    "expected_assertions": [
+      "initial.agentRole == 'teacher' and initial.curriculum.steps[0].title == '变量' and initial.check",
+      "initial.plan.initialLow == 30",
+      "changed.plan is None and changed.curriculum",
+      "[schema for _, schema in model.calls] == [DurationProposal, PlanReply, ChatReply]"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_hint_dependency_survives_new_request_and_skip_is_not_mastery",
+    "expected": "hint dependency survives new request and skip is not mastery",
+    "id": "WF-23",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_hint_dependency_survives_new_request_and_skip_is_not_mastery",
+    "expected_assertions": [
+      "hinted.id == check.id and hinted.hinted",
+      "result.assessment.status == 'prompted'",
+      "skipped.control == 'skip-check' and skipped.assessment is None and (skipped.observation is None)",
+      "len(model.calls) == count"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_evidence_quote_must_come_from_actual_answer",
+    "expected": "evidence quote must come from actual answer",
+    "id": "WF-24",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_evidence_quote_must_come_from_actual_answer",
+    "expected_assertions": [
+      "result.assessment.coverage == 0 and result.assessment.status == 'needs-review'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_failed_assessment_preserves_answer_for_retry_and_logs_error",
+    "expected": "failed assessment preserves answer for retry and logs error",
+    "id": "WF-25",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_failed_assessment_preserves_answer_for_retry_and_logs_error",
+    "expected_assertions": [
+      "any((r['role'] == 'assessor' and r['status'] == 'failed' for r in service.runs(current['id'])))",
+      "run(service, model, body).assessment.status == 'passed'"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_foreign_source_and_superseded_check_results_are_rejected",
+    "expected": "foreign source and superseded check results are rejected",
+    "id": "WF-26",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_foreign_source_and_superseded_check_results_are_rejected",
+    "expected_assertions": [],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)",
+      "pytest.raises(HTTPException)",
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_concurrent_claim_and_old_execution_fence",
+    "expected": "concurrent claim and old execution fence",
+    "id": "WF-27",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_concurrent_claim_and_old_execution_fence",
+    "expected_assertions": [
+      "service.start(current['id'], 'once', 'main', 'model', {'question': 'one'})[2]['reply'] == '完成'"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)",
+      "pytest.raises(HTTPException)",
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_assessment_token_cannot_overwrite_new_check",
+    "expected": "assessment token cannot overwrite new check",
+    "id": "WF-28",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_assessment_token_cannot_overwrite_new_check",
+    "expected_assertions": [],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_native_supervisor_delegation_only_exposes_role_tools",
+    "expected": "native supervisor delegation only exposes role tools",
+    "id": "WF-29",
+    "metrics": [
+      "workflow",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_native_supervisor_delegation_only_exposes_role_tools",
+    "expected_assertions": [
+      "result.agentRole == 'teacher' and result.curriculum and (len(seen) == 3)",
+      "any((event['kind'] == 'model' for row in service.runs(current['id']) for event in row['trace']))",
+      "{x['function']['name'] for x in body['tools']} == {'call_agent'}",
+      "prepared.context['learningFlow']['step']['title'] == '变量'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_http_stream_routes_teacher_then_assessor_and_hides_rubric",
+    "expected": "http stream routes teacher then assessor and hides rubric",
+    "id": "WF-30",
+    "metrics": [
+      "workflow",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_http_stream_routes_teacher_then_assessor_and_hides_rubric",
+    "expected_assertions": [
+      "len(seen) == 2",
+      "'tools' not in body and '独立评估子Agent' in body['messages'][0]['content']",
+      "result['agentRole'] == 'teacher'",
+      "'checkDraft' not in result and 'criteria' not in result['check']",
+      "'event: preview' not in second.text",
+      "final['assessment']['status'] == 'passed' and final['agentRole'] == 'assessor'",
+      "client.get('/api/agents/runs', params={'sessionId': current['id']}).status_code == 200"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_changed_goal_invalidates_pending_assessment",
+    "expected": "changed goal invalidates pending assessment",
+    "id": "WF-31",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_changed_goal_invalidates_pending_assessment",
+    "expected_assertions": [
+      "error.value.status_code == 409"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_learning_agents.py::test_recovery_copy_drops_server_rubric_reference_but_preserves_messages",
+    "expected": "recovery copy drops server rubric reference but preserves messages",
+    "id": "WF-32",
+    "metrics": [
+      "workflow"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_learning_agents.py::test_recovery_copy_drops_server_rubric_reference_but_preserves_messages",
+    "expected_assertions": [
+      "recovered['current']['pendingCheck'] is None",
+      "recovered['current']['messages'] == book['current']['messages']",
+      "book['current']['pendingCheck']['id'] == 'server-check'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_agent_tool.py::test_all_roles_use_one_executor_and_persist_typed_tasks",
+    "expected": "all roles use one executor and persist typed tasks",
+    "id": "WF-33",
+    "metrics": [
+      "workflow",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_agent_tool.py::test_all_roles_use_one_executor_and_persist_typed_tasks",
+    "expected_assertions": [
+      "asyncio.run(run(request(current, '重新制定学习计划'))).agentRole == 'teacher'",
+      "first.agentRole == 'teacher'",
+      "asyncio.run(run(answer)).assessment.status == 'passed'",
+      "[task['agent_type'] for task in calls] == ['forecaster', 'planner', 'teacher', 'teacher', 'assessor']",
+      "calls[-1]['check_id'] == first.check.id and calls[-1]['answer_message'] == 'latest_user'",
+      "{payload['task']['agent_type'] for role, payload in inputs} == {'forecaster', 'planner', 'teacher', 'assessor'}",
+      "all((payload['task']['agent_type'] == role for role, payload in inputs))",
+      "row['parentId'] and row['promptVersion'] == 'learning-memory-v5'"
+    ],
+    "expected_exceptions": []
+  },
+  {
+    "nodeid": "backend/test_agent_tool.py::test_direct_assessor_invocation_cannot_change_checks_answers_or_skip_policy",
+    "expected": "direct assessor invocation cannot change checks answers or skip policy",
+    "id": "WF-34",
+    "metrics": [
+      "workflow",
+      "illegal_transition",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_agent_tool.py::test_direct_assessor_invocation_cannot_change_checks_answers_or_skip_policy",
+    "expected_assertions": [
+      "error.value.status_code == 503"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException, match='提示、跳过')",
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged[delegate_teacher-arguments0]",
+    "expected": "Reject invalid commander call before child execution; persist error",
+    "id": "WF-35",
+    "metrics": [
+      "workflow",
+      "illegal_transition",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged",
+    "expected_assertions": [
+      "len(rows) == 1 and rows[0]['role'] == 'main' and (rows[0]['status'] == 'failed')",
+      "[tool['function']['name'] for tool in data['tools']] == ['call_agent']",
+      "error.value.status_code == 502"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged[call_agent-arguments1]",
+    "expected": "Reject invalid commander call before child execution; persist error",
+    "id": "WF-36",
+    "metrics": [
+      "workflow",
+      "illegal_transition",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged",
+    "expected_assertions": [
+      "len(rows) == 1 and rows[0]['role'] == 'main' and (rows[0]['status'] == 'failed')",
+      "[tool['function']['name'] for tool in data['tools']] == ['call_agent']",
+      "error.value.status_code == 502"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged[call_agent-arguments2]",
+    "expected": "Reject invalid commander call before child execution; persist error",
+    "id": "WF-37",
+    "metrics": [
+      "workflow",
+      "illegal_transition",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged",
+    "expected_assertions": [
+      "len(rows) == 1 and rows[0]['role'] == 'main' and (rows[0]['status'] == 'failed')",
+      "[tool['function']['name'] for tool in data['tools']] == ['call_agent']",
+      "error.value.status_code == 502"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged[call_agent-arguments3]",
+    "expected": "Reject invalid commander call before child execution; persist error",
+    "id": "WF-38",
+    "metrics": [
+      "workflow",
+      "illegal_transition",
+      "routing"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_agent_tool.py::test_bad_commander_calls_fail_before_child_start_and_are_logged",
+    "expected_assertions": [
+      "len(rows) == 1 and rows[0]['role'] == 'main' and (rows[0]['status'] == 'failed')",
+      "[tool['function']['name'] for tool in data['tools']] == ['call_agent']",
+      "error.value.status_code == 502"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException)"
+    ]
+  },
+  {
+    "nodeid": "backend/test_eval_quality.py::test_adversarial_evaluation[duplicate-index]",
+    "expected": "Reject duplicate rubric indices or critical-error advancement; retain recoverable state",
+    "id": "WF-39",
+    "metrics": [
+      "workflow",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_eval_quality.py::test_adversarial_evaluation",
+    "expected_assertions": [
+      "result.learningFlow.current == 1",
+      "result.assessment.status == 'needs-review'",
+      "result.learningFlow.current == 0",
+      "result.learningFlow.steps[0].status == 'active'",
+      "result.check.id != first.check.id"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException, match='评估要点不完整')"
+    ]
+  },
+  {
+    "nodeid": "backend/test_eval_quality.py::test_adversarial_evaluation[critical-error]",
+    "expected": "Reject duplicate rubric indices or critical-error advancement; retain recoverable state",
+    "id": "WF-40",
+    "metrics": [
+      "workflow",
+      "remediation",
+      "illegal_transition"
+    ],
+    "pass_condition": "All referenced pytest assertions pass, including final state and persistence checks; skip is not pass.",
+    "assertion_source": "backend/test_eval_quality.py::test_adversarial_evaluation",
+    "expected_assertions": [
+      "result.learningFlow.current == 1",
+      "result.assessment.status == 'needs-review'",
+      "result.learningFlow.current == 0",
+      "result.learningFlow.steps[0].status == 'active'",
+      "result.check.id != first.check.id"
+    ],
+    "expected_exceptions": [
+      "pytest.raises(HTTPException, match='评估要点不完整')"
+    ]
+  }
+]

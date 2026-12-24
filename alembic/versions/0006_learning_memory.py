@@ -1,0 +1,14 @@
+"""Structured learning records, duration forecasts and summary coverage."""
+from alembic import op
+from sqlalchemy.schema import CreateTable,CreateIndex,DropTable
+from backend.db.schema_v6 import NEW_TABLES
+revision='0006_learning_memory'
+down_revision='0005_learning_flow'
+branch_labels=None
+depends_on=None
+def upgrade():
+    for table in NEW_TABLES:
+        op.execute(CreateTable(table))
+        for index in table.indexes:op.execute(CreateIndex(index))
+def downgrade():
+    for table in reversed(NEW_TABLES):op.execute(DropTable(table))

@@ -1,0 +1,697 @@
+{
+  "environment": {
+    "commit": "80eeaa4707db8a3c911d4cd75542725dcccc36e0",
+    "started_utc": "2026-11-18T09:46:43.807798+00:00",
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "win32",
+    "mysql_version": "8.0.46",
+    "finished_utc": "2026-11-18T09:48:17.915225+00:00",
+    "exit_code": 1
+  },
+  "tests": [
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-0]",
+      "outcome": "failed",
+      "duration_seconds": 2.88755449996097,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.5572257000021636,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.569449300004635,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.5196856000111438,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.6582540000090376,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.582180600031279,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.5399328999919817,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.5464278000290506,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.5215514000155963,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.5174216000013985,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.5403808999690227,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.5008828000281937,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.5054507000022568,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.5173528000013903,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.49716789997182786,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.522750600008294,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.5265361000201665,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.4990562999737449,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.572729499952402,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[A-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.5166256999946199,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.5345244000200182,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.5534080000361428,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.5026559000252746,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.5697471000021324,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.5130731000099331,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.5529012000188231,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.5433787999791093,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.6601345000090078,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.5279810999636538,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.5582318999804556,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.5829246999928728,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.5577153000049293,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.5839120000018738,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.5316939000040293,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.5515870000235736,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.6502332999953069,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.5399965000106022,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.5451755000394769,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.5141288000158966,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[B-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.5103899000096135,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.5703944000415504,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.5507858999771997,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.5198329000268131,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.5145902999793179,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.5557704999810085,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.5387277000118047,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.5396019000327215,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.5369164000148885,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.5172946999664418,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.6890882000443526,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.5911502999952063,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.5913464999757707,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.6881588000105694,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.54700680001406,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.5133858999470249,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.5372950000455603,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.5169978000340052,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.5648473000037484,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.5427497000200674,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[C-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.5104926000349224,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.5041575999930501,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.6005036999704316,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.5150646999827586,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.5298834000132047,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.5755561999976635,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.7174863999825902,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.5190597000182606,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.5981303000007756,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.5779821000178345,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.5617313999682665,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.6453647000016645,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.6844167999806814,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.6747434000135399,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.6198461999883875,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.5263192999991588,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.5633929999894463,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.5626203999854624,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.5679900000104681,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.5141884000040591,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[D-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.6011251000454649,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-0]",
+      "outcome": "failed",
+      "duration_seconds": 0.5541332000284456,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-1]",
+      "outcome": "failed",
+      "duration_seconds": 0.5094672000268474,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-2]",
+      "outcome": "failed",
+      "duration_seconds": 0.560359499999322,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-3]",
+      "outcome": "failed",
+      "duration_seconds": 0.5431026999722235,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-4]",
+      "outcome": "failed",
+      "duration_seconds": 0.5275497999973595,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-5]",
+      "outcome": "failed",
+      "duration_seconds": 0.5601497999741696,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-6]",
+      "outcome": "failed",
+      "duration_seconds": 0.5217785999993794,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-7]",
+      "outcome": "failed",
+      "duration_seconds": 0.5293779999483377,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-8]",
+      "outcome": "failed",
+      "duration_seconds": 0.6959916999912821,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-9]",
+      "outcome": "failed",
+      "duration_seconds": 0.5167168999905698,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-10]",
+      "outcome": "failed",
+      "duration_seconds": 0.5544353000004776,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-11]",
+      "outcome": "failed",
+      "duration_seconds": 0.51354050001828,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-12]",
+      "outcome": "failed",
+      "duration_seconds": 0.5609461999847554,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-13]",
+      "outcome": "failed",
+      "duration_seconds": 0.5204697999870405,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-14]",
+      "outcome": "failed",
+      "duration_seconds": 0.5262065999559127,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-15]",
+      "outcome": "failed",
+      "duration_seconds": 0.5259413000312634,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-16]",
+      "outcome": "failed",
+      "duration_seconds": 0.5122815999784507,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-17]",
+      "outcome": "failed",
+      "duration_seconds": 0.5871992000029422,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-18]",
+      "outcome": "failed",
+      "duration_seconds": 0.5157380999880843,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_reliability_campaign.py::test_campaign[E-19]",
+      "outcome": "failed",
+      "duration_seconds": 0.663949599955231,
+      "reason": "backend\\test_reliability_campaign.py:61: in test_campaign\n    row=db.execute(sa.select(t.agent_checks).where(t.agent_checks.c.id==check.id)).mappings().one()\n                                                                        ^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'id'"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_full_supervisor_forecast_plan_teach_and_history_are_linked",
+      "outcome": "failed",
+      "duration_seconds": 0.7441118999850005,
+      "reason": "backend\\test_agent_trace.py:98: in test_full_supervisor_forecast_plan_teach_and_history_are_linked\n    assert len(model_calls) == 5\nE   AssertionError: assert 7 == 5\nE    +  where 7 = len([{'name': 'model.http', 'error': None, 'spanId': '886d233099954672b4f4cc3db6e36a36', 'status': 'succeeded', ...}, {'na..., {'name': 'model.http', 'error': None, 'spanId': '1f463dd094d8421983c0e39d2880a6b9', 'status': 'succeeded', ...}, ...])"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_provider_failure_has_status_reason_and_unknown_usage_without_body",
+      "outcome": "passed",
+      "duration_seconds": 0.4707901999936439,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_stream_final_usage_frame_keeps_producer_context_and_done_trace",
+      "outcome": "failed",
+      "duration_seconds": 0.4844730999902822,
+      "reason": "backend\\test_agent_trace.py:152: in test_stream_final_usage_frame_keeps_producer_context_and_done_trace\n    assert call['attributes']['usage']['total_tokens']==25 and call['agentRole']=='teacher'\nE   assert (None == 25)"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_stream_error_is_failed_even_when_http_status_is_200",
+      "outcome": "passed",
+      "duration_seconds": 0.47604670003056526,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+      "outcome": "failed",
+      "duration_seconds": 0.7697385000064969,
+      "reason": "backend\\test_agent_trace.py:186: in test_concurrent_http_requests_never_mix_trace_role_or_usage\n    assert len(calls)==1 and calls[0]['attributes']['usage']['prompt_tokens']==count\nE   AssertionError: assert (3 == 1)\nE    +  where 3 = len([{'name': 'model.http', 'error': None, 'spanId': 'c4fa53673d6144a2b5614f20448a1439', 'status': 'succeeded', ...}, {'na... ...}, {'name': 'model.http', 'error': None, 'spanId': 'e1c388f5443f412e85b2ef5dae167a47', 'status': 'succeeded', ...}])"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+      "outcome": "passed",
+      "duration_seconds": 0.8864954999880865,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_missing_usage_and_format_retry_are_not_estimated_or_double_counted",
+      "outcome": "failed",
+      "duration_seconds": 0.5071079999906942,
+      "reason": "backend\\test_agent_trace.py:216: in test_missing_usage_and_format_retry_are_not_estimated_or_double_counted\n    assert len(calls)==2\nE   AssertionError: assert 3 == 2\nE    +  where 3 = len([{'name': 'model.http', 'error': None, 'spanId': '782f761f560a4499b32d6bca72d1778a', 'status': 'succeeded', ...}, {'na... ...}, {'name': 'model.http', 'error': None, 'spanId': '89d8ab5bafb449a191d879128a024bb6', 'status': 'succeeded', ...}])"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_context_propagates_through_tasks_threads_and_cancellation",
+      "outcome": "passed",
+      "duration_seconds": 0.003111199999693781,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_old_event_sink_failure_and_span_limits_are_best_effort",
+      "outcome": "passed",
+      "duration_seconds": 0.0029084000270813704,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_usage_only_accepts_provider_nonnegative_integer_fields",
+      "outcome": "passed",
+      "duration_seconds": 0.00017309997929260135,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+      "outcome": "failed",
+      "duration_seconds": 0.5053109000436962,
+      "reason": "backend\\test_agent_trace.py:277: in test_idempotent_replay_has_new_trace_and_links_original_execution\n    assert first.status_code==second.status_code==200 and calls==1\nE   assert (200 == 200 and 3 == 1)\nE    +  where 200 = <Response [200 OK]>.status_code"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_network_timeout_records_cause_without_exception_string",
+      "outcome": "passed",
+      "duration_seconds": 0.5207143999869004,
+      "reason": null
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_partial_stream_usage_is_preserved_when_stream_is_incomplete",
+      "outcome": "failed",
+      "duration_seconds": 0.6381799999508075,
+      "reason": "backend\\test_agent_trace.py:309: in test_partial_stream_usage_is_preserved_when_stream_is_incomplete\n    assert call['status']=='failed' and call['attributes']['usage']['total_tokens']==11\nE   AssertionError: assert ('failed' == 'failed'\nE     \nE       failed and None == 11)"
+    },
+    {
+      "nodeid": "backend/test_agent_trace.py::test_slow_export_timeout_never_logs_late_driver_exception",
+      "outcome": "passed",
+      "duration_seconds": 1.685043899982702,
+      "reason": null
+    }
+  ]
+}

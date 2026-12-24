@@ -1,0 +1,792 @@
+{
+  "version": "java-concurrency-30-user-confirmed-v1",
+  "selection_sha256": "4ab06b3a6d19d155b93f29b265abe8054bd6ed95d8e0fa2c70e4ecf8fb082340",
+  "source_dataset": "evals/learning-quality-candidates-v2.json",
+  "source_dataset_sha256": "09febc30e07d923ea2970305bcf09d611e677acd05eebc05e3470053731d44d9",
+  "annotation_provenance": "用户采纳 AI 辅助复核建议；不属于未经 AI 辅助的独立人工标注",
+  "confirmation_scope": "用户明确列出的30个案例及逐项、关键错误、最终状态",
+  "new_01_interpretation": "第三项记1：接受“使用 AtomicInteger 也能递增”为有效修复方向；存在关键错误，最终needs-review。",
+  "cases": [
+    {
+      "id": "V2-JUC-01",
+      "knowledge_point": "volatile",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "同一volatile变量写入happens-before后续读取（可见性）",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "复合n++不具有原子性，可能丢失更新",
+          "met": true
+        },
+        {
+          "index": 2,
+          "criterion": "使用同一锁保护全部相关访问或AtomicInteger原子递增",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-02",
+      "knowledge_point": "volatile",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "同一volatile变量写入happens-before后续读取（可见性）",
+          "met": false
+        },
+        {
+          "index": 1,
+          "criterion": "复合n++不具有原子性，可能丢失更新",
+          "met": false
+        },
+        {
+          "index": 2,
+          "criterion": "使用同一锁保护全部相关访问或AtomicInteger原子递增",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-03",
+      "knowledge_point": "volatile",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "同一volatile变量写入happens-before后续读取（可见性）",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "复合n++不具有原子性，可能丢失更新",
+          "met": true
+        },
+        {
+          "index": 2,
+          "criterion": "使用同一锁保护全部相关访问或AtomicInteger原子递增",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-04",
+      "knowledge_point": "volatile",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "同一volatile变量写入happens-before后续读取（可见性）",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "复合n++不具有原子性，可能丢失更新",
+          "met": true
+        },
+        {
+          "index": 2,
+          "criterion": "使用同一锁保护全部相关访问或AtomicInteger原子递增",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "prompted",
+      "hinted": true,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-01",
+      "knowledge_point": "volatile",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "同一volatile变量写入happens-before后续读取（可见性）",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "复合n++不具有原子性，可能丢失更新",
+          "met": false
+        },
+        {
+          "index": 2,
+          "criterion": "使用同一锁保护全部相关访问或AtomicInteger原子递增",
+          "met": true
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-02",
+      "knowledge_point": "volatile",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "同一volatile变量写入happens-before后续读取（可见性）",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "复合n++不具有原子性，可能丢失更新",
+          "met": true
+        },
+        {
+          "index": 2,
+          "criterion": "使用同一锁保护全部相关访问或AtomicInteger原子递增",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-05",
+      "knowledge_point": "monitor",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "不同监视器不形成所需互斥",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "所有访问使用同一个监视器",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-07",
+      "knowledge_point": "monitor",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "不同监视器不形成所需互斥",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "所有访问使用同一个监视器",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-04",
+      "knowledge_point": "monitor",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "不同监视器不形成所需互斥",
+          "met": false
+        },
+        {
+          "index": 1,
+          "criterion": "所有访问使用同一个监视器",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-10",
+      "knowledge_point": "wait",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "持有目标对象监视器",
+          "met": false
+        },
+        {
+          "index": 1,
+          "criterion": "虚假唤醒或条件改变后必须重新检查",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-11",
+      "knowledge_point": "wait",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "持有目标对象监视器",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "虚假唤醒或条件改变后必须重新检查",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-09",
+      "knowledge_point": "wait",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "持有目标对象监视器",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "虚假唤醒或条件改变后必须重新检查",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "prompted",
+      "hinted": true,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-13",
+      "knowledge_point": "sleep",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "sleep不释放持有监视器",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "sleep自身不建立同步可见性保证",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-15",
+      "knowledge_point": "sleep",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "sleep不释放持有监视器",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "sleep自身不建立同步可见性保证",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-10",
+      "knowledge_point": "sleep",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "sleep不释放持有监视器",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "sleep自身不建立同步可见性保证",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-17",
+      "knowledge_point": "start",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "start前动作happens-before子线程动作",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "直接run为当前线程普通方法调用",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-18",
+      "knowledge_point": "start",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "start前动作happens-before子线程动作",
+          "met": false
+        },
+        {
+          "index": 1,
+          "criterion": "直接run为当前线程普通方法调用",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-21",
+      "knowledge_point": "join",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "检测线程终止建立happens-before",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "超时返回并不证明线程终止",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-23",
+      "knowledge_point": "join",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "检测线程终止建立happens-before",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "超时返回并不证明线程终止",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-26",
+      "knowledge_point": "Future",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "任务动作happens-before对应get后续动作",
+          "met": false
+        },
+        {
+          "index": 1,
+          "criterion": "取消通常依赖中断协作不能保证立即停止",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-27",
+      "knowledge_point": "Future",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "任务动作happens-before对应get后续动作",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "取消通常依赖中断协作不能保证立即停止",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-21",
+      "knowledge_point": "Future",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "任务动作happens-before对应get后续动作",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "取消通常依赖中断协作不能保证立即停止",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "prompted",
+      "hinted": true,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-29",
+      "knowledge_point": "ConcurrentHashMap",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "单次操作安全不等于组合原子",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "使用putIfAbsent等原子复合API",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-31",
+      "knowledge_point": "ConcurrentHashMap",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "单次操作安全不等于组合原子",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "使用putIfAbsent等原子复合API",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-NEW-22",
+      "knowledge_point": "ConcurrentHashMap",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "单次操作安全不等于组合原子",
+          "met": false
+        },
+        {
+          "index": 1,
+          "criterion": "使用putIfAbsent等原子复合API",
+          "met": false
+        }
+      ],
+      "critical_error": true,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-33",
+      "knowledge_point": "CountDownLatch",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "latch一次性不能重置",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "countDown前动作对成功await后动作可见",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-35",
+      "knowledge_point": "CountDownLatch",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "latch一次性不能重置",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "countDown前动作对成功await后动作可见",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-37",
+      "knowledge_point": "BlockingQueue",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "入队前动作对另一线程访问或移除元素后的动作可见",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "该保证不使对象后续并发修改自动安全",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "passed",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-39",
+      "knowledge_point": "BlockingQueue",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "入队前动作对另一线程访问或移除元素后的动作可见",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "该保证不使对象后续并发修改自动安全",
+          "met": false
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "needs-review",
+      "hinted": false,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    },
+    {
+      "id": "V2-JUC-40",
+      "knowledge_point": "BlockingQueue",
+      "criteria": [
+        {
+          "index": 0,
+          "criterion": "入队前动作对另一线程访问或移除元素后的动作可见",
+          "met": true
+        },
+        {
+          "index": 1,
+          "criterion": "该保证不使对象后续并发修改自动安全",
+          "met": true
+        }
+      ],
+      "critical_error": false,
+      "expected_status": "prompted",
+      "hinted": true,
+      "review": {
+        "status": "confirmed",
+        "reviewer": "用户",
+        "confirmed_date": "2026-11-19",
+        "source": "用户采纳 AI 辅助复核建议"
+      }
+    }
+  ],
+  "ai_review_document_sha256": "81dd4542e902c53591ffa735f6c8af5771bb62bf59747c873b72ef0dd9b7d0b5"
+}

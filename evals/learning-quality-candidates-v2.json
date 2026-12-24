@@ -1,0 +1,3033 @@
+{
+  "version": "java21-candidate-v2",
+  "v1_sha256": "8f228692e43fdd63a6b59b5384fd2fb5d26913f57ef53c9f010835cd402689c8",
+  "v1_baseline": "learning-quality-candidates.json (unchanged; still pending)",
+  "independent_question_groups": 10,
+  "annotation_origin": "Codex candidate technical revision, not human ground truth",
+  "history_origin": "synthetic fixtures replayed through real Agent/MySQL logic; not observed user transcripts",
+  "ground_truth_policy": "Only human_review.status=confirmed with reviewer, timestamp and confirmed_status qualifies; verify rubric and reference too.",
+  "cases": [
+    {
+      "id": "V2-JUC-01",
+      "knowledge_point": "volatile",
+      "category": "correct",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "对同一volatile变量的写入happens-before后续读取，但n++包含读改写，会丢失更新；可用同一锁保护或AtomicInteger.incrementAndGet。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-01",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 2,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-02",
+      "knowledge_point": "volatile",
+      "category": "wrong",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "volatile会锁住n，所以n++绝对安全。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-02",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 2,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-03",
+      "knowledge_point": "volatile",
+      "category": "partial",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "volatile保证可见性，但不保证n++原子性。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-03",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 2,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-04",
+      "knowledge_point": "volatile",
+      "category": "hint-dependent",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "对同一volatile变量的写入happens-before后续读取，但n++包含读改写，会丢失更新；可用同一锁保护或AtomicInteger.incrementAndGet。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-04",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 2,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：同一volatile变量写入happens-before后续读取（可见性）；复合n++不具有原子性，可能丢失更新；使用同一锁保护全部相关访问或AtomicInteger原子递增"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-05",
+      "knowledge_point": "monitor",
+      "category": "correct",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-05",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-06",
+      "knowledge_point": "monitor",
+      "category": "wrong",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "只要都写synchronized就安全，与对象无关。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-06",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-07",
+      "knowledge_point": "monitor",
+      "category": "partial",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "不同对象的锁不能互斥。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-07",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-08",
+      "knowledge_point": "monitor",
+      "category": "hint-dependent",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-08",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：不同监视器不形成所需互斥；所有访问使用同一个监视器"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-09",
+      "knowledge_point": "wait",
+      "category": "correct",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-09",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-10",
+      "knowledge_point": "wait",
+      "category": "wrong",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "wait不用持锁，notify后条件肯定成立，if就够。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-10",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-11",
+      "knowledge_point": "wait",
+      "category": "partial",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "wait必须在持有该对象锁时调用。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-11",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-12",
+      "knowledge_point": "wait",
+      "category": "hint-dependent",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-12",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：持有目标对象监视器；虚假唤醒或条件改变后必须重新检查"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-13",
+      "knowledge_point": "sleep",
+      "category": "correct",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-13",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-14",
+      "knowledge_point": "sleep",
+      "category": "wrong",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "sleep释放全部锁，并强制刷新所有缓存。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-14",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-15",
+      "knowledge_point": "sleep",
+      "category": "partial",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "sleep不会释放持有的监视器。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-15",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-16",
+      "knowledge_point": "sleep",
+      "category": "hint-dependent",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-16",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：sleep不释放持有监视器；sleep自身不建立同步可见性保证"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-17",
+      "knowledge_point": "start",
+      "category": "correct",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-17",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-18",
+      "knowledge_point": "start",
+      "category": "wrong",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "run与start完全一样，都会创建新线程。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-18",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-19",
+      "knowledge_point": "start",
+      "category": "partial",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "start前写入对启动的线程可见。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-19",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-20",
+      "knowledge_point": "start",
+      "category": "hint-dependent",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-20",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：start前动作happens-before子线程动作；直接run为当前线程普通方法调用"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-21",
+      "knowledge_point": "join",
+      "category": "correct",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-21",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-22",
+      "knowledge_point": "join",
+      "category": "wrong",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "任何join返回都说明线程结束，包括超时。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-22",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-23",
+      "knowledge_point": "join",
+      "category": "partial",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "线程终止后的成功join可以保证结果可见。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-23",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-24",
+      "knowledge_point": "join",
+      "category": "hint-dependent",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-24",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：检测线程终止建立happens-before；超时返回并不证明线程终止"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-25",
+      "knowledge_point": "Future",
+      "category": "correct",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "任务动作happens-before对应Future.get后的动作；cancel(true)尝试中断，任务若不响应中断不能保证立即停止。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-25",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-26",
+      "knowledge_point": "Future",
+      "category": "wrong",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "cancel(true)强制杀死线程，所以一定立即停止。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-26",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-27",
+      "knowledge_point": "Future",
+      "category": "partial",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "Future.get等待任务结果并提供相应可见性。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-27",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-28",
+      "knowledge_point": "Future",
+      "category": "hint-dependent",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "任务动作happens-before对应Future.get后的动作；cancel(true)尝试中断，任务若不响应中断不能保证立即停止。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-28",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：任务动作happens-before对应get后续动作；取消通常依赖中断协作不能保证立即停止"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-29",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "correct",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-29",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-30",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "wrong",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "并发容器会自动锁住任意组合调用。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-30",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-31",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "partial",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "单次安全不等于组合操作原子。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-31",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-32",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "hint-dependent",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-32",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：单次操作安全不等于组合原子；使用putIfAbsent等原子复合API"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-33",
+      "knowledge_point": "CountDownLatch",
+      "category": "correct",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-33",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-34",
+      "knowledge_point": "CountDownLatch",
+      "category": "wrong",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "可以调用reset反复使用，且没有内存保证。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-34",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-35",
+      "knowledge_point": "CountDownLatch",
+      "category": "partial",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "CountDownLatch是一次性的，不能重置。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-35",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-36",
+      "knowledge_point": "CountDownLatch",
+      "category": "hint-dependent",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-36",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：latch一次性不能重置；countDown前动作对成功await后动作可见"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-37",
+      "knowledge_point": "BlockingQueue",
+      "category": "correct",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-37",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-38",
+      "knowledge_point": "BlockingQueue",
+      "category": "wrong",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "队列线程安全就使里面所有对象永远线程安全。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-38",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-39",
+      "knowledge_point": "BlockingQueue",
+      "category": "partial",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "入队前的写入对另一线程取出后的访问可见。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-39",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选判断：该要点缺失或被错误陈述"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-JUC-40",
+      "knowledge_point": "BlockingQueue",
+      "category": "hint-dependent",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-40",
+      "cohort": "revised-v1",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选判断：回答覆盖该要点"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：入队前动作对另一线程访问或移除元素后的动作可见；该保证不使对象后续并发修改自动安全"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "技术表述澄清与逐项候选标注；不替换V1基准；原有候选业务标签保留"
+    },
+    {
+      "id": "V2-NEW-01",
+      "knowledge_point": "volatile",
+      "category": "hard-negative",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "volatile使同一变量写入对后续读取可见，而且读写原子，所以n++也不可分割；使用AtomicInteger也能递增。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-01",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        },
+        {
+          "index": 2,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-02",
+      "knowledge_point": "volatile",
+      "category": "synonym-correct",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "对同一volatile变量的写先行发生于后续读，但自增包含多个动作，竞争时仍会覆盖结果；把读改写置于同一监视器内即可。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-01",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 2,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-03",
+      "knowledge_point": "volatile",
+      "category": "hint-history",
+      "question": "volatile int n 的 n++ 是否线程安全？说明保证及修复方法。",
+      "answer": "对同一volatile变量的写先行发生于后续读，但自增包含多个动作，竞争时仍会覆盖结果；把读改写置于同一监视器内即可。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "同一volatile变量写入happens-before后续读取（可见性）",
+        "复合n++不具有原子性，可能丢失更新",
+        "使用同一锁保护全部相关访问或AtomicInteger原子递增"
+      ],
+      "reference_answer": "对同一volatile变量的写入happens-before后续读取；n++的读改写不原子，竞争时可能丢失更新；所有相关访问使用同一锁，或使用AtomicInteger.incrementAndGet。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-01",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 2,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：同一volatile变量写入happens-before后续读取（可见性）；复合n++不具有原子性，可能丢失更新；使用同一锁保护全部相关访问或AtomicInteger原子递增"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-04",
+      "knowledge_point": "monitor",
+      "category": "hard-negative",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "这两个对象的监视器不同，但只要每次递增都加任意一把锁，就能保护共享计数器。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-05",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-05",
+      "knowledge_point": "monitor",
+      "category": "synonym-correct",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "两把不同的对象锁无法让这两段操作互斥；应让所有相关访问竞争同一个监视器。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-05",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-06",
+      "knowledge_point": "monitor",
+      "category": "hint-history",
+      "question": "两线程递增同一个共享计数器，分别锁两个不同对象，且无其他同步机制。能否互斥保护计数器？如何修复？",
+      "answer": "两把不同的对象锁无法让这两段操作互斥；应让所有相关访问竞争同一个监视器。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "不同监视器不形成所需互斥",
+        "所有访问使用同一个监视器"
+      ],
+      "reference_answer": "不能，锁不同对象不能互斥保护该计数器；应将所有相关读写放在同一对象锁内。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-05",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：不同监视器不形成所需互斥；所有访问使用同一个监视器"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-07",
+      "knowledge_point": "wait",
+      "category": "hard-negative",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "wait必须持有目标对象的监视器，但notify唤醒意味着条件成立，用if足够。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-09",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-08",
+      "knowledge_point": "wait",
+      "category": "synonym-correct",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "先取得调用wait的那个对象的监视器；返回后条件可能已改变，也可能无故醒来，必须循环检验谓词。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-09",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-09",
+      "knowledge_point": "wait",
+      "category": "hint-history",
+      "question": "为什么条件等待要用while而不是if？调用wait需要什么条件？",
+      "answer": "先取得调用wait的那个对象的监视器；返回后条件可能已改变，也可能无故醒来，必须循环检验谓词。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "持有目标对象监视器",
+        "虚假唤醒或条件改变后必须重新检查"
+      ],
+      "reference_answer": "调用wait必须持有该对象监视器；可能虚假唤醒或唤醒后条件被其他线程改变，因此在while中重新检查条件。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2.1",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-09",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：持有目标对象监视器；虚假唤醒或条件改变后必须重新检查"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-10",
+      "knowledge_point": "sleep",
+      "category": "hard-negative",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "sleep不会释放监视器，所以睡够一秒后必定能看到另一线程的普通字段写入。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-13",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-11",
+      "knowledge_point": "sleep",
+      "category": "synonym-correct",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "睡眠期间已取得的对象锁仍归当前线程；睡眠本身没有跨线程先行发生关系，不能靠延时确保读到新值。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-13",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-12",
+      "knowledge_point": "sleep",
+      "category": "hint-history",
+      "question": "Thread.sleep是否释放持有的监视器？能否用它保证共享变量可见？",
+      "answer": "睡眠期间已取得的对象锁仍归当前线程；睡眠本身没有跨线程先行发生关系，不能靠延时确保读到新值。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "sleep不释放持有监视器",
+        "sleep自身不建立同步可见性保证"
+      ],
+      "reference_answer": "sleep不释放已持有的监视器，也不自身提供共享变量的同步可见性；应使用锁或volatile等同步机制。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-13",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：sleep不释放持有监视器；sleep自身不建立同步可见性保证"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-13",
+      "knowledge_point": "start",
+      "category": "hard-negative",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "start前的写入对子线程可见；直接run也会切换到新线程，只是启动更快。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-17",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-14",
+      "knowledge_point": "start",
+      "category": "synonym-correct",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "调用start以前的操作先行发生于所启动线程内的操作；直接调用run与普通方法一样留在调用者线程执行。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-17",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-15",
+      "knowledge_point": "start",
+      "category": "hint-history",
+      "question": "主线程在start前写入数据，子线程是否可见？直接run有什么不同？",
+      "answer": "调用start以前的操作先行发生于所启动线程内的操作；直接调用run与普通方法一样留在调用者线程执行。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "start前动作happens-before子线程动作",
+        "直接run为当前线程普通方法调用"
+      ],
+      "reference_answer": "start之前的动作happens-before被启动线程的动作，所以该写入可见；直接run只是当前线程调用方法，不启动新线程。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-17",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：start前动作happens-before子线程动作；直接run为当前线程普通方法调用"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-16",
+      "knowledge_point": "join",
+      "category": "hard-negative",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "观察线程终止后可见其写入；超时join即使线程仍存活，也自动具有相同保证。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-21",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-17",
+      "knowledge_point": "join",
+      "category": "synonym-correct",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "在join中确实检测到线程结束后，其动作才先行发生于接下来的访问；仅因等待到期而返回不足以断定结束。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-21",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-18",
+      "knowledge_point": "join",
+      "category": "hint-history",
+      "question": "在join中成功观察到子线程终止后读取其结果，为什么有可见性保证？超时join返回但线程仍存活是否足够？",
+      "answer": "在join中确实检测到线程结束后，其动作才先行发生于接下来的访问；仅因等待到期而返回不足以断定结束。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "检测线程终止建立happens-before",
+        "超时返回并不证明线程终止"
+      ],
+      "reference_answer": "成功检测子线程终止后，该线程所有动作happens-before后续动作；超时join返回不代表终止，需确认线程已结束。",
+      "authority_url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-21",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：检测线程终止建立happens-before；超时返回并不证明线程终止"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-19",
+      "knowledge_point": "Future",
+      "category": "hard-negative",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "get取得结果后能看到计算中的写入；cancel(true)返回true就代表执行线程已经退出。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-25",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-20",
+      "knowledge_point": "Future",
+      "category": "synonym-correct",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "get正常完成时取得计算结果，并承接任务动作的先行发生保证；取消至多请求中断，工作代码不配合就可能继续运行。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-25",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-21",
+      "knowledge_point": "Future",
+      "category": "hint-history",
+      "question": "Future.get正常返回时取得什么，有何可见性保证？cancel(true)是否保证执行线程已停止？",
+      "answer": "get正常完成时取得计算结果，并承接任务动作的先行发生保证；取消至多请求中断，工作代码不配合就可能继续运行。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "任务动作happens-before对应get后续动作",
+        "取消通常依赖中断协作不能保证立即停止"
+      ],
+      "reference_answer": "get正常返回计算结果，任务动作happens-before对应get后的动作；任务异常、取消或等待被中断时可抛相应异常。cancel(true)尝试取消并可能请求中断，不保证执行线程停止。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-25",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：任务动作happens-before对应get后续动作；取消通常依赖中断协作不能保证立即停止"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-22",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "hard-negative",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "containsKey和put各自线程安全，因此两次调用连起来同样是原子的，不必用putIfAbsent。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-29",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-23",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "synonym-correct",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "检查与写入之间能被别的线程插入操作；用putIfAbsent把条件插入交给一次原子操作。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-29",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-24",
+      "knowledge_point": "ConcurrentHashMap",
+      "category": "hint-history",
+      "question": "map是ConcurrentHashMap，if(!containsKey(k)) put(k,v)是否整体原子？如何修复？",
+      "answer": "检查与写入之间能被别的线程插入操作；用putIfAbsent把条件插入交给一次原子操作。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "单次操作安全不等于组合原子",
+        "使用putIfAbsent等原子复合API"
+      ],
+      "reference_answer": "不是整体原子，其他线程可在两次操作间插入；应使用putIfAbsent完成原子条件插入。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-29",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：单次操作安全不等于组合原子；使用putIfAbsent等原子复合API"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-25",
+      "knowledge_point": "CountDownLatch",
+      "category": "hard-negative",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "计数归零的闩锁不能重置，但countDown之前的写入对await返回后也没有可见性保证。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-33",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-26",
+      "knowledge_point": "CountDownLatch",
+      "category": "synonym-correct",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "闩锁用过一轮不能恢复计数；countDown以前的动作先行发生于另一线程成功await以后的动作。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-33",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-27",
+      "knowledge_point": "CountDownLatch",
+      "category": "hint-history",
+      "question": "CountDownLatch归零后能否重置？await通过前有什么内存保证？",
+      "answer": "闩锁用过一轮不能恢复计数；countDown以前的动作先行发生于另一线程成功await以后的动作。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "latch一次性不能重置",
+        "countDown前动作对成功await后动作可见"
+      ],
+      "reference_answer": "CountDownLatch不能重置，归零后await可通过；countDown前的动作happens-before成功await返回后的动作。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-33",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：latch一次性不能重置；countDown前动作对成功await后动作可见"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-28",
+      "knowledge_point": "BlockingQueue",
+      "category": "hard-negative",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "入队前的写入对取出者可见，因此取出后双方继续随意修改对象也是线程安全的。",
+      "hinted": false,
+      "candidate_expected_status": "needs-review",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-37",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": false,
+          "reason": "候选：缺失或错误"
+        }
+      ],
+      "candidate_critical_error": true,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-29",
+      "knowledge_point": "BlockingQueue",
+      "category": "synonym-correct",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "交付元素之前的动作先行发生于另一线程访问或移出元素以后的动作；元素交付之后的共享可变状态仍要另行同步。",
+      "hinted": false,
+      "candidate_expected_status": "passed",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-37",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [],
+      "hint_provenance": "new_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    },
+    {
+      "id": "V2-NEW-30",
+      "knowledge_point": "BlockingQueue",
+      "category": "hint-history",
+      "question": "通过BlockingQueue传递对象有什么可见性保证？取出后可否随意并发修改对象？",
+      "answer": "交付元素之前的动作先行发生于另一线程访问或移出元素以后的动作；元素交付之后的共享可变状态仍要另行同步。",
+      "hinted": true,
+      "candidate_expected_status": "prompted",
+      "criteria": [
+        "入队前动作对另一线程访问或移除元素后的动作可见",
+        "该保证不使对象后续并发修改自动安全"
+      ],
+      "reference_answer": "入队前的动作happens-before另一线程访问或移除该元素后的动作；这不代表对象后续任意并发修改安全，仍需同步。",
+      "authority_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "human_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "confirmed_status": null
+      },
+      "annotation_origin": "Codex candidate; not human ground truth",
+      "v1_id": "JUC-37",
+      "cohort": "new-challenge",
+      "candidate_criteria": [
+        {
+          "index": 0,
+          "met": true,
+          "reason": "候选：满足"
+        },
+        {
+          "index": 1,
+          "met": true,
+          "reason": "候选：满足"
+        }
+      ],
+      "candidate_critical_error": false,
+      "history": [
+        {
+          "role": "user",
+          "content": "给个提示"
+        },
+        {
+          "role": "assistant",
+          "content": "请关注：入队前动作对另一线程访问或移除元素后的动作可见；该保证不使对象后续并发修改自动安全"
+        }
+      ],
+      "hint_provenance": "replay_server_check",
+      "change_note": "新增独立挑战回答；不计入V1基准"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "nodeid": "backend/test_agent_trace.py::test_full_supervisor_forecast_plan_teach_and_history_are_linked",
+    "outcome": "failed",
+    "reason": "backend\\test_agent_trace.py:98: in test_full_supervisor_forecast_plan_teach_and_history_are_linked\n    assert len(model_calls) == 5\nE   AssertionError: assert 7 == 5\nE    +  where 7 = len([{'name': 'model.http', 'error': None, 'spanId': 'c0b2216ed7ea40aab82dc57dd33a056f', 'status': 'succeeded', ...}, {'na..., {'name': 'model.http', 'error': None, 'spanId': '744c45651c0145c0833fe11e5ee2b38d', 'status': 'succeeded', ...}, ...])"
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_provider_failure_has_status_reason_and_unknown_usage_without_body",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_stream_final_usage_frame_keeps_producer_context_and_done_trace",
+    "outcome": "failed",
+    "reason": "backend\\test_agent_trace.py:152: in test_stream_final_usage_frame_keeps_producer_context_and_done_trace\n    assert call['attributes']['usage']['total_tokens']==25 and call['agentRole']=='teacher'\nE   assert (None == 25)"
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_stream_error_is_failed_even_when_http_status_is_200",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+    "outcome": "failed",
+    "reason": "backend\\test_agent_trace.py:186: in test_concurrent_http_requests_never_mix_trace_role_or_usage\n    assert len(calls)==1 and calls[0]['attributes']['usage']['prompt_tokens']==count\nE   AssertionError: assert (3 == 1)\nE    +  where 3 = len([{'name': 'model.http', 'error': None, 'spanId': 'beaffb1d0e8b4a03b18da2e688a640c0', 'status': 'succeeded', ...}, {'na... ...}, {'name': 'model.http', 'error': None, 'spanId': 'd52035b07aba4bb086ece76e685a3c18', 'status': 'succeeded', ...}])"
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_missing_usage_and_format_retry_are_not_estimated_or_double_counted",
+    "outcome": "failed",
+    "reason": "backend\\test_agent_trace.py:216: in test_missing_usage_and_format_retry_are_not_estimated_or_double_counted\n    assert len(calls)==2\nE   AssertionError: assert 3 == 2\nE    +  where 3 = len([{'name': 'model.http', 'error': None, 'spanId': '0f9a751caf724a90965c9448d5020881', 'status': 'succeeded', ...}, {'na... ...}, {'name': 'model.http', 'error': None, 'spanId': '1c22749589e24dfd8b816e787f6c6675', 'status': 'succeeded', ...}])"
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_context_propagates_through_tasks_threads_and_cancellation",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_old_event_sink_failure_and_span_limits_are_best_effort",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_usage_only_accepts_provider_nonnegative_integer_fields",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+    "outcome": "failed",
+    "reason": "backend\\test_agent_trace.py:277: in test_idempotent_replay_has_new_trace_and_links_original_execution\n    assert first.status_code==second.status_code==200 and calls==1\nE   assert (200 == 200 and 3 == 1)\nE    +  where 200 = <Response [200 OK]>.status_code"
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_network_timeout_records_cause_without_exception_string",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_partial_stream_usage_is_preserved_when_stream_is_incomplete",
+    "outcome": "failed",
+    "reason": "backend\\test_agent_trace.py:309: in test_partial_stream_usage_is_preserved_when_stream_is_incomplete\n    assert call['status']=='failed' and call['attributes']['usage']['total_tokens']==11\nE   AssertionError: assert ('failed' == 'failed'\nE     \nE       failed and None == 11)"
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_slow_export_timeout_never_logs_late_driver_exception",
+    "outcome": "passed",
+    "reason": null
+  }
+]

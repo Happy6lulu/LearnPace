@@ -1,0 +1,72 @@
+[
+  {
+    "nodeid": "backend/test_agent_trace.py::test_full_supervisor_forecast_plan_teach_and_history_are_linked",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_provider_failure_has_status_reason_and_unknown_usage_without_body",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_stream_final_usage_frame_keeps_producer_context_and_done_trace",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_stream_error_is_failed_even_when_http_status_is_200",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_concurrent_http_requests_never_mix_trace_role_or_usage",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_trace_export_failure_does_not_change_success_or_model_error",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_missing_usage_and_format_retry_are_not_estimated_or_double_counted",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_context_propagates_through_tasks_threads_and_cancellation",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_old_event_sink_failure_and_span_limits_are_best_effort",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_usage_only_accepts_provider_nonnegative_integer_fields",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_idempotent_replay_has_new_trace_and_links_original_execution",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_network_timeout_records_cause_without_exception_string",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_partial_stream_usage_is_preserved_when_stream_is_incomplete",
+    "outcome": "passed",
+    "reason": null
+  },
+  {
+    "nodeid": "backend/test_agent_trace.py::test_slow_export_timeout_never_logs_late_driver_exception",
+    "outcome": "passed",
+    "reason": null
+  }
+]

@@ -1,0 +1,1588 @@
+{
+  "manifest": {
+    "dataset_sha256": "ef12bd99729c4503ffb34dbf434667e273afd870f845fa28cb76ff0aefc79f7d",
+    "corpus_sha256": "e88f8057d19d114a73ead8c275c6b7a06a81ee6e2e6595a204498c88495a743e",
+    "queries": 40,
+    "chunks": 11,
+    "passages": 25
+  },
+  "model": "BAAI/bge-small-zh-v1.5",
+  "parameters": {
+    "rrf_bm25": 0.55,
+    "rrf_vector": 0.45,
+    "rrf_k": 60,
+    "candidates_per_route": 20,
+    "top_k": 5,
+    "minimum_vector_similarity": 0.55
+  },
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "protocol": {
+    "label_source": "Agent-authored queries and passage relevance labels, frozen before retrieval; not independently human-reviewed",
+    "repeats": 3,
+    "metrics_unit": "300-character passage; macro Recall@5, Hit@5 and MRR@5 over unique queries",
+    "latency_scope": "single-process retrieval core including cached-index synchronization and real query embedding; excludes SQL, HTTP and LLM; cold initialization excluded",
+    "cold_model_index_first_query_ms": 1654.5654999790713,
+    "limitations": "Single uploaded document; agent-authored non-independent labels; small exploratory set, not a held-out benchmark or human learning study; no tuning after seeing scores."
+  },
+  "metrics": {
+    "bm25": {
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.8854166666666666,
+      "warm_p50_ms": 1.7571999924257398,
+      "warm_p95_ms": 2.197800000431016,
+      "measured_requests": 120,
+      "rankings_stable_across_repeats": true
+    },
+    "vector": {
+      "recall_at_5": 0.825,
+      "hit_at_5": 0.825,
+      "mrr_at_5": 0.62375,
+      "warm_p50_ms": 13.212799996836111,
+      "warm_p95_ms": 17.30370000586845,
+      "measured_requests": 120,
+      "rankings_stable_across_repeats": true
+    },
+    "hybrid": {
+      "recall_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 0.90625,
+      "warm_p50_ms": 14.835100009804592,
+      "warm_p95_ms": 18.99420001427643,
+      "measured_requests": 120,
+      "rankings_stable_across_repeats": true
+    }
+  },
+  "per_query": {
+    "bm25": [
+      {
+        "query_id": "q02",
+        "ranking": [
+          "8:0",
+          "8:300",
+          "1:600",
+          "0:0",
+          "7:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.25
+      },
+      {
+        "query_id": "q03",
+        "ranking": [
+          "2:300",
+          "1:0",
+          "1:600",
+          "3:0",
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q05",
+        "ranking": [
+          "1:600",
+          "1:300",
+          "1:0",
+          "8:0",
+          "2:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q37",
+        "ranking": [
+          "9:0",
+          "9:300",
+          "9:600",
+          "10:0",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q32",
+        "ranking": [
+          "8:0",
+          "8:600",
+          "8:300",
+          "1:300",
+          "1:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q06",
+        "ranking": [
+          "1:300",
+          "2:300",
+          "1:0",
+          "6:0",
+          "7:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q11",
+        "ranking": [
+          "2:0",
+          "4:0",
+          "4:600",
+          "4:300",
+          "5:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q16",
+        "ranking": [
+          "4:0",
+          "3:0",
+          "5:300",
+          "5:0",
+          "4:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q07",
+        "ranking": [
+          "1:300",
+          "1:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q10",
+        "ranking": [
+          "2:0",
+          "5:0",
+          "4:0",
+          "8:0",
+          "4:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q04",
+        "ranking": [
+          "1:0",
+          "5:0",
+          "7:300",
+          "1:300",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q30",
+        "ranking": [
+          "7:300",
+          "6:300",
+          "9:0",
+          "9:300",
+          "7:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q20",
+        "ranking": [
+          "5:300",
+          "5:0",
+          "3:0",
+          "4:0",
+          "6:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q15",
+        "ranking": [
+          "4:0",
+          "3:0",
+          "5:0",
+          "1:0",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q38",
+        "ranking": [
+          "9:300",
+          "9:600",
+          "9:0",
+          "10:0",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q09",
+        "ranking": [
+          "5:0",
+          "4:300",
+          "2:0",
+          "3:0",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333
+      },
+      {
+        "query_id": "q24",
+        "ranking": [
+          "6:300",
+          "6:0",
+          "8:0",
+          "1:600",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q18",
+        "ranking": [
+          "5:0",
+          "9:600",
+          "4:600",
+          "1:0",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q39",
+        "ranking": [
+          "9:300",
+          "9:600",
+          "9:0",
+          "10:0",
+          "6:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q31",
+        "ranking": [
+          "8:0",
+          "8:600",
+          "1:600",
+          "9:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q29",
+        "ranking": [
+          "7:300",
+          "7:0",
+          "8:0",
+          "1:600",
+          "6:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q08",
+        "ranking": [
+          "1:600",
+          "4:0",
+          "8:0",
+          "8:300",
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q27",
+        "ranking": [
+          "6:600",
+          "7:0",
+          "9:300",
+          "7:300",
+          "7:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q12",
+        "ranking": [
+          "4:0",
+          "2:300",
+          "1:600",
+          "3:0",
+          "2:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q19",
+        "ranking": [
+          "5:0",
+          "3:0",
+          "4:0",
+          "5:300",
+          "2:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q35",
+        "ranking": [
+          "8:300",
+          "8:0",
+          "0:0",
+          "9:0",
+          "8:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q28",
+        "ranking": [
+          "7:0",
+          "7:300",
+          "2:300",
+          "8:600",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q17",
+        "ranking": [
+          "4:300",
+          "5:300",
+          "4:0",
+          "5:0",
+          "7:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q25",
+        "ranking": [
+          "6:300",
+          "9:300",
+          "8:300",
+          "7:300",
+          "5:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q34",
+        "ranking": [
+          "8:0",
+          "8:300",
+          "6:300",
+          "9:300",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q23",
+        "ranking": [
+          "6:0",
+          "9:300",
+          "4:0",
+          "7:0",
+          "7:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q13",
+        "ranking": [
+          "2:300",
+          "5:0",
+          "3:0",
+          "1:600",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q36",
+        "ranking": [
+          "8:600",
+          "8:300",
+          "8:0",
+          "6:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q01",
+        "ranking": [
+          "8:300",
+          "0:0",
+          "8:0",
+          "1:600",
+          "7:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q21",
+        "ranking": [
+          "5:300",
+          "1:600",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q33",
+        "ranking": [
+          "8:300",
+          "9:300",
+          "10:0",
+          "8:0",
+          "6:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q22",
+        "ranking": [
+          "6:0",
+          "7:0",
+          "1:0",
+          "7:300",
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q26",
+        "ranking": [
+          "6:0",
+          "9:600",
+          "6:300",
+          "8:0",
+          "9:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333
+      },
+      {
+        "query_id": "q40",
+        "ranking": [
+          "9:0",
+          "7:300",
+          "9:300",
+          "8:0",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q14",
+        "ranking": [
+          "3:0",
+          "5:300",
+          "4:0",
+          "4:300",
+          "5:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      }
+    ],
+    "vector": [
+      {
+        "query_id": "q02",
+        "ranking": [
+          "0:0",
+          "7:300",
+          "1:600",
+          "4:0",
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q03",
+        "ranking": [
+          "1:600",
+          "1:0",
+          "1:300",
+          "4:0",
+          "0:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q05",
+        "ranking": [
+          "1:600",
+          "1:300",
+          "1:0",
+          "8:300",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q37",
+        "ranking": [
+          "9:600",
+          "10:0",
+          "9:0",
+          "9:300",
+          "7:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333
+      },
+      {
+        "query_id": "q32",
+        "ranking": [
+          "1:600",
+          "1:300",
+          "1:0",
+          "6:300",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.2
+      },
+      {
+        "query_id": "q06",
+        "ranking": [
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q11",
+        "ranking": [],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q16",
+        "ranking": [
+          "5:300",
+          "4:0",
+          "4:300",
+          "3:0",
+          "5:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q07",
+        "ranking": [
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q10",
+        "ranking": [
+          "2:0",
+          "4:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q04",
+        "ranking": [],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q30",
+        "ranking": [
+          "7:600",
+          "6:300",
+          "8:300",
+          "7:300",
+          "7:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.25
+      },
+      {
+        "query_id": "q20",
+        "ranking": [
+          "5:300",
+          "5:0",
+          "4:300",
+          "4:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q15",
+        "ranking": [
+          "3:0",
+          "4:0",
+          "1:600",
+          "1:300",
+          "1:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q38",
+        "ranking": [
+          "10:0",
+          "9:600",
+          "9:0",
+          "9:300",
+          "7:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333
+      },
+      {
+        "query_id": "q09",
+        "ranking": [
+          "2:0",
+          "6:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q24",
+        "ranking": [
+          "1:600"
+        ],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q18",
+        "ranking": [
+          "1:600",
+          "6:600",
+          "5:0",
+          "1:300",
+          "6:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333
+      },
+      {
+        "query_id": "q39",
+        "ranking": [
+          "6:300",
+          "9:300",
+          "10:0",
+          "7:300",
+          "9:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q31",
+        "ranking": [],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q29",
+        "ranking": [
+          "7:300",
+          "7:600",
+          "7:0",
+          "6:600",
+          "9:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q08",
+        "ranking": [
+          "1:600",
+          "1:300",
+          "1:0",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q27",
+        "ranking": [
+          "6:600",
+          "7:0",
+          "7:300",
+          "8:300",
+          "7:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q12",
+        "ranking": [
+          "2:300",
+          "1:600",
+          "6:0",
+          "4:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q19",
+        "ranking": [
+          "5:0",
+          "5:300",
+          "3:0",
+          "4:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q35",
+        "ranking": [
+          "8:600",
+          "8:0",
+          "0:0"
+        ],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q28",
+        "ranking": [
+          "7:300",
+          "7:0",
+          "9:300",
+          "8:300",
+          "7:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q17",
+        "ranking": [
+          "4:300",
+          "5:300",
+          "4:0",
+          "5:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q25",
+        "ranking": [
+          "6:300",
+          "7:0",
+          "8:300",
+          "7:300",
+          "6:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q34",
+        "ranking": [
+          "8:0",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q23",
+        "ranking": [
+          "6:0",
+          "7:0",
+          "6:600",
+          "6:300",
+          "9:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q13",
+        "ranking": [
+          "2:300",
+          "1:600",
+          "5:0",
+          "1:300",
+          "6:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q36",
+        "ranking": [
+          "8:600",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q01",
+        "ranking": [
+          "0:0",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q21",
+        "ranking": [],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q33",
+        "ranking": [
+          "8:300",
+          "10:0",
+          "6:600",
+          "9:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q22",
+        "ranking": [
+          "1:600"
+        ],
+        "recall_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr_at_5": 0.0
+      },
+      {
+        "query_id": "q26",
+        "ranking": [
+          "6:300",
+          "6:0",
+          "5:0",
+          "2:300",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q40",
+        "ranking": [
+          "7:0",
+          "9:0",
+          "6:0",
+          "8:300",
+          "7:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q14",
+        "ranking": [
+          "4:0",
+          "3:0",
+          "4:300",
+          "1:0",
+          "5:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      }
+    ],
+    "hybrid": [
+      {
+        "query_id": "q02",
+        "ranking": [
+          "0:0",
+          "1:600",
+          "7:300",
+          "4:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q03",
+        "ranking": [
+          "1:0",
+          "1:600",
+          "2:300",
+          "1:300",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q05",
+        "ranking": [
+          "1:600",
+          "1:300",
+          "1:0",
+          "8:300",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q37",
+        "ranking": [
+          "9:0",
+          "9:600",
+          "9:300",
+          "10:0",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q32",
+        "ranking": [
+          "8:0",
+          "1:300",
+          "1:0",
+          "1:600",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q06",
+        "ranking": [
+          "1:300",
+          "2:300",
+          "1:0",
+          "6:0",
+          "7:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q11",
+        "ranking": [
+          "2:0",
+          "4:0",
+          "4:600",
+          "4:300",
+          "5:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q16",
+        "ranking": [
+          "4:0",
+          "5:300",
+          "3:0",
+          "5:0",
+          "4:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q07",
+        "ranking": [
+          "1:300",
+          "1:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q10",
+        "ranking": [
+          "2:0",
+          "4:600",
+          "5:0",
+          "4:0",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q04",
+        "ranking": [
+          "1:0",
+          "5:0",
+          "7:300",
+          "1:300",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q30",
+        "ranking": [
+          "6:300",
+          "7:300",
+          "7:600",
+          "8:300",
+          "9:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q20",
+        "ranking": [
+          "5:300",
+          "5:0",
+          "3:0",
+          "4:0",
+          "4:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q15",
+        "ranking": [
+          "4:0",
+          "3:0",
+          "5:0",
+          "1:0",
+          "1:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q38",
+        "ranking": [
+          "9:600",
+          "9:300",
+          "10:0",
+          "9:0",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q09",
+        "ranking": [
+          "2:0",
+          "6:0",
+          "5:0",
+          "4:300",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q24",
+        "ranking": [
+          "1:600",
+          "6:300",
+          "6:0",
+          "8:0",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q18",
+        "ranking": [
+          "5:0",
+          "1:600",
+          "1:300",
+          "9:600",
+          "4:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q39",
+        "ranking": [
+          "9:300",
+          "6:300",
+          "9:600",
+          "10:0",
+          "9:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q31",
+        "ranking": [
+          "8:0",
+          "8:600",
+          "1:600",
+          "9:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q29",
+        "ranking": [
+          "7:300",
+          "7:0",
+          "7:600",
+          "6:600",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q08",
+        "ranking": [
+          "1:600",
+          "1:300",
+          "2:300",
+          "1:0",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q27",
+        "ranking": [
+          "6:600",
+          "7:0",
+          "7:300",
+          "7:600",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q12",
+        "ranking": [
+          "2:300",
+          "1:600",
+          "6:0",
+          "4:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q19",
+        "ranking": [
+          "5:0",
+          "3:0",
+          "5:300",
+          "4:300",
+          "4:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q35",
+        "ranking": [
+          "8:0",
+          "0:0",
+          "8:600",
+          "8:300",
+          "9:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.25
+      },
+      {
+        "query_id": "q28",
+        "ranking": [
+          "7:0",
+          "7:300",
+          "6:300",
+          "8:600",
+          "9:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q17",
+        "ranking": [
+          "4:300",
+          "5:300",
+          "4:0",
+          "5:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q25",
+        "ranking": [
+          "6:300",
+          "8:300",
+          "9:300",
+          "7:300",
+          "7:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q34",
+        "ranking": [
+          "8:0",
+          "8:300",
+          "6:300",
+          "9:300",
+          "2:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q23",
+        "ranking": [
+          "6:0",
+          "7:0",
+          "9:300",
+          "6:600",
+          "9:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q13",
+        "ranking": [
+          "2:300",
+          "5:0",
+          "1:600",
+          "3:0",
+          "6:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q36",
+        "ranking": [
+          "8:600",
+          "8:0",
+          "8:300",
+          "6:0",
+          "3:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q01",
+        "ranking": [
+          "0:0",
+          "4:0",
+          "8:300",
+          "8:0",
+          "1:600"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q21",
+        "ranking": [
+          "5:300",
+          "1:600",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q33",
+        "ranking": [
+          "8:300",
+          "10:0",
+          "9:300",
+          "6:600",
+          "8:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q22",
+        "ranking": [
+          "6:0",
+          "7:0",
+          "1:0",
+          "7:300",
+          "1:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q26",
+        "ranking": [
+          "6:0",
+          "6:300",
+          "8:0",
+          "5:0",
+          "7:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      {
+        "query_id": "q40",
+        "ranking": [
+          "9:0",
+          "7:300",
+          "8:0",
+          "7:0",
+          "8:300"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      {
+        "query_id": "q14",
+        "ranking": [
+          "3:0",
+          "4:0",
+          "5:300",
+          "4:300",
+          "1:0"
+        ],
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0
+      }
+    ]
+  },
+  "live_reader": {
+    "scope": "Real LearningReader.excerpts including read-only MySQL, source batching, index synchronization and BGE embedding; excludes HTTP/MCP transport and LLM",
+    "measured_requests": 120,
+    "rankings_match_snapshot_core": true,
+    "warm_p50_ms": 19.805699994321913,
+    "warm_p95_ms": 23.26860002358444,
+    "recall_at_5": 1.0,
+    "hit_at_5": 1.0,
+    "mrr_at_5": 0.90625
+  },
+  "duration": {
+    "status": "insufficient_real_longitudinal_data",
+    "mae_minutes": null,
+    "reason": "Current learning forecasts lack real longitudinal completion data; legacy arithmetic time-quality-v1 predictions and test/browser acceptance timings cannot validate current LLM personalization.",
+    "counts": {
+      "development": {
+        "records": 0,
+        "eligible_records": 0,
+        "forecast_records": 2,
+        "eligible_arithmetic_records": 6,
+        "paired_arithmetic_forecasts_by_algorithm": {
+          "time-quality-v1": 2
+        }
+      },
+      "test": {
+        "records": 4,
+        "eligible_records": 1,
+        "forecast_records": 2,
+        "eligible_arithmetic_records": 0,
+        "paired_arithmetic_forecasts_by_algorithm": {}
+      }
+    }
+  }
+}
